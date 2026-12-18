@@ -1,0 +1,2141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="briefing">
+  <title>المرجع المكثف لتقييم الأطفال ذوي الاحتياجات الخاصة — المستوى الثاني</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800&family=Source+Serif+4:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper (Briefing) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-muted: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --tag-bg: #f5e6c4;
+      --error: #b42318;
+      --error-bg: #fdeceb;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-bg: #e6f2ec;
+      --warning: #785008;
+      --warning-bg: #f5e6c4;
+      --focus: var(--primary);
+
+      /* Fonts (RTL: Noto Sans Arabic first) */
+      --font-headline: 'Noto Sans Arabic', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans Arabic', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Noto Sans Arabic', 'Geist Mono', monospace;
+      --font-mono: 'Geist Mono', 'Noto Sans Arabic', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: 0;
+      --label-tracking: 0;
+
+      /* Type scale (Dashboard / Explorer) */
+      --display-size: clamp(1.65rem, 1.35rem + 1.25vw, 2.25rem);
+      --headline-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --subhead-size: clamp(1.02rem, 0.98rem + 0.2vw, 1.15rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.78rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-start {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: var(--label-tracking);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.18;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0 0;
+      max-width: 72ch;
+      line-height: 1.5;
+    }
+
+    /* KPI Summary Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-card .kpi-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.75rem);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.2;
+    }
+    .figure-card .kpi-sub {
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+      margin-top: var(--space-xs);
+    }
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      margin-top: var(--space-sm);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Control Deck */
+    .control-deck {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .control-top-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) auto auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--border-muted);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--surface-container-high);
+    }
+
+    /* Buttons & Chips */
+    .btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: var(--on-primary);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover { background: var(--secondary); border-color: var(--secondary); }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--border-muted);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+      color: var(--on-surface);
+    }
+    .btn-secondary[aria-pressed="true"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline);
+    }
+    .btn-positive {
+      background: var(--positive);
+      border-color: var(--positive);
+      color: var(--on-primary);
+    }
+    .btn-positive:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-sm {
+      min-height: 38px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.85rem;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .filter-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .filter-chip:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .filter-chip.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Module Sections */
+    .modules-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+    .module-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      transition: opacity var(--dur-short) var(--ease-out);
+    }
+    .module-section.is-hidden { display: none; }
+    .module-section.is-reviewed .dossier-bar {
+      border-bottom-color: var(--positive);
+    }
+
+    .index-num {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      border: 1px solid var(--outline-variant);
+    }
+    .module-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .module-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+      line-height: 1.25;
+    }
+    .module-sub {
+      color: var(--secondary);
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin: var(--space-xs) 0 0 0;
+    }
+    .review-toggle-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--border-muted);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      flex-shrink: 0;
+    }
+    .review-toggle-btn:hover { background: var(--surface-container-high); }
+    .review-toggle-btn.reviewed {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+
+    /* Grids inside modules */
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .card-grid-auto {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .card-wrapper { container-type: inline-size; }
+    .card-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+    @container (min-width: 480px) {
+      .card-inner.split-on-wide {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+
+    .card-title {
+      font-family: var(--font-headline);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .tag-chip {
+      display: inline-block;
+      background: var(--tag-bg);
+      color: var(--tertiary);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .tag-chip.teal {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+    .tag-chip.slate {
+      background: var(--surface-container);
+      color: var(--secondary);
+    }
+
+    /* Dense summary lists */
+    .dense-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .dense-list li {
+      position: relative;
+      padding-right: var(--space-md);
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+    .dense-list li::before {
+      content: "▪";
+      position: absolute;
+      right: 0;
+      top: 0;
+      color: var(--secondary);
+      font-weight: 700;
+    }
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .aside-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+      font-size: 0.9rem;
+    }
+    thead th {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      white-space: nowrap;
+    }
+    tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--background); }
+    .num-cell {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+
+    /* Active Recall Blur */
+    .recall-term {
+      display: inline;
+      font-weight: 700;
+      color: var(--secondary);
+      border-bottom: 1px dashed var(--secondary);
+      padding: 0 2px;
+      border-radius: 2px;
+      transition: filter var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    body.active-recall-on .recall-term:not(.revealed) {
+      filter: blur(5px);
+      background-color: var(--surface-container-high);
+      cursor: pointer;
+      user-select: none;
+    }
+    body.active-recall-on .recall-term.revealed {
+      background-color: var(--tag-bg);
+      color: var(--tertiary);
+    }
+
+    /* Interactive Simulators inside Modules */
+    .sim-box {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .sim-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .sim-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .sim-tab {
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      border-radius: var(--rounded);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .sim-tab.active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .sim-result {
+      background: var(--surface-container);
+      border-right: 4px solid var(--primary-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.92rem;
+    }
+    .sim-result.verdict-ok {
+      border-right-color: var(--positive);
+      background: var(--positive-bg);
+    }
+    .sim-result.verdict-warn {
+      border-right-color: var(--data-2);
+      background: var(--warning-bg);
+    }
+    .sim-result.verdict-alert {
+      border-right-color: var(--error);
+      background: var(--error-bg);
+    }
+
+    /* Checklist checkboxes inside DSM-5 / SB5 simulators */
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-size: 0.88rem;
+      min-height: 44px;
+    }
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+    }
+
+    /* Flashcards Lab */
+    .flashcard-stage {
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .flashcard-stage:hover { background: var(--background); }
+    .flashcard-q {
+      font-family: var(--font-headline);
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .flashcard-a {
+      border-top: 1px dashed var(--outline-variant);
+      padding-top: var(--space-md);
+      color: var(--secondary);
+      font-weight: 600;
+      font-size: 0.98rem;
+      display: none;
+    }
+    .flashcard-stage.flipped .flashcard-a { display: block; }
+    .flashcard-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Quiz Lab */
+    .quiz-options {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .quiz-opt {
+      min-height: 44px;
+      text-align: right;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--border-muted);
+      border-radius: var(--rounded);
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .quiz-opt:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .quiz-opt.is-correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--positive);
+      font-weight: 700;
+    }
+    .quiz-opt.is-wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Empty state */
+    .empty-state {
+      display: none;
+      background: var(--surface-container);
+      border: 1px dashed var(--border-muted);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: center;
+    }
+    .empty-state.visible { display: block; }
+
+    /* Footer */
+    .source-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .card-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .control-top-row { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-md); }
+      .kpi-grid, .card-grid-2, .card-grid-3 { grid-template-columns: minmax(0, 1fr); }
+      .figure-card { padding: var(--space-md); }
+      .sim-box { padding: var(--space-md); }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- HEADER -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-start">
+          <span class="dossier-pill">ملف المراجعة الشامل</span>
+          <span class="dossier-meta">مقرر: تقييم الأطفال ذوي الاحتياجات الخاصة • المستوى الثاني • 8 محاور مكثفة</span>
+        </div>
+        <span class="dossier-meta" id="sync-status">جاهز للمراجعة</span>
+      </div>
+      <h1 class="title">المرجع المكثف لتقييم الأطفال ذوي الاحتياجات الخاصة</h1>
+      <p class="standfirst">ملخص مركز وشامل لليلة الامتحان يجمع المفاهيم الأساسية، أدوات القياس، محاكاة ستانفورد بينيه و<bdi dir="ltr">DSM-5</bdi>، وتقييم الإعاقة العقلية والتوحد وصعوبات التعلم في لوحة تفاعلية واحدة.</p>
+    </header>
+
+    <!-- KPI DASHBOARD -->
+    <section aria-label="مؤشرات التقدم" class="kpi-grid">
+      <div class="figure-card">
+        <div class="kpi-label">المحاور التي تمت مراجعتها</div>
+        <div class="value" id="kpi-modules">0 / 8</div>
+        <div class="progress-track"><div class="progress-fill" id="kpi-modules-bar"></div></div>
+        <div class="kpi-sub" id="kpi-modules-pct">0% مكتمل</div>
+      </div>
+      <div class="figure-card">
+        <div class="kpi-label">إتقان بطاقات الاستذكار</div>
+        <div class="value" id="kpi-cards">0 / 20</div>
+        <div class="progress-track"><div class="progress-fill" id="kpi-cards-bar"></div></div>
+        <div class="kpi-sub">بطاقات سريعة لأرقام ومعايير الامتحان</div>
+      </div>
+      <div class="figure-card">
+        <div class="kpi-label">أعلى نتيجة في الاختبار</div>
+        <div class="value" id="kpi-quiz">— / 15</div>
+        <div class="kpi-sub" id="kpi-quiz-sub">اختبر نفسك في القسم التفاعلي أسفله</div>
+      </div>
+      <div class="figure-card">
+        <div class="kpi-label">محاور المنهج المغطاة</div>
+        <div class="value">100%</div>
+        <div class="kpi-sub">شامل المفاهيم، المقاييس، والفئات الثلاث</div>
+      </div>
+    </section>
+
+    <!-- CONTROL DECK -->
+    <section aria-label="أدوات البحث والفلترة والمذاكرة" class="control-deck">
+      <div class="control-top-row">
+        <div class="field-group">
+          <label class="field-label" for="search-input">ابحث في الملخص (مثال: ستانفورد، غثري، <bdi dir="ltr">DSM-5</bdi>، رورشاخ، السقف، الدمج):</label>
+          <input type="search" id="search-input" class="search-input" placeholder="اكتب كلمة للبحث الفوري في جميع المحاور..." oninput="handleSearch(this.value)">
+        </div>
+        <button type="button" id="btn-recall" class="btn btn-secondary" aria-pressed="false" onclick="toggleActiveRecall()">
+          وضع الاسترجاع النشط (إخفاء المصطلحات)
+        </button>
+        <button type="button" id="btn-reset" class="btn btn-secondary" onclick="handleResetProgress(this)">
+          إعادة ضبط التقدم
+        </button>
+      </div>
+
+      <div class="filter-row" role="group" aria-label="تصفية المحاور">
+        <button type="button" class="filter-chip active" data-filter="all" onclick="setFilter('all')">الكل (8)</button>
+        <button type="button" class="filter-chip" data-filter="m1" onclick="setFilter('m1')">01 المفاهيم</button>
+        <button type="button" class="filter-chip" data-filter="m2" onclick="setFilter('m2')">02 الأنواع والأسس</button>
+        <button type="button" class="filter-chip" data-filter="m3" onclick="setFilter('m3')">03 الأدوات والمقاييس</button>
+        <button type="button" class="filter-chip" data-filter="m4" onclick="setFilter('m4')">04 ستانفورد وفاينلاند</button>
+        <button type="button" class="filter-chip" data-filter="m5" onclick="setFilter('m5')">05 الأخصائي والمعايير</button>
+        <button type="button" class="filter-chip" data-filter="m6" onclick="setFilter('m6')">06 الإعاقة العقلية</button>
+        <button type="button" class="filter-chip" data-filter="m7" onclick="setFilter('m7')">07 التوحد والنطق</button>
+        <button type="button" class="filter-chip" data-filter="m8" onclick="setFilter('m8')">08 صعوبات التعلم والدمج</button>
+        <button type="button" class="filter-chip" data-filter="unreviewed" onclick="setFilter('unreviewed')">غير المراجع فقط</button>
+        <button type="button" class="filter-chip" data-filter="lab" onclick="setFilter('lab')">معمل الاختبار والبطاقات</button>
+      </div>
+    </section>
+
+    <div id="empty-state" class="empty-state">
+      <strong>لا توجد محاور مطابقة لبحثك أو الفلتر الحالي.</strong>
+      <p>جرّب مسح كلمة البحث أو العودة إلى عرض الكل.</p>
+      <button type="button" class="btn" onclick="resetFilters()">عرض جميع المحاور</button>
+    </div>
+
+    <!-- MAIN CONTENT STACK -->
+    <main class="modules-stack" id="modules-container">
+
+      <!-- MODULE 01 -->
+      <article class="module-section" id="mod-m1" data-module="m1">
+        <div class="dossier-bar">
+          <div class="dossier-bar-start">
+            <span class="index-num">01</span>
+            <span class="dossier-pill">المفاهيم الأساسية</span>
+            <span class="dossier-meta">الفرق بين الاختبار والقياس والتقييم والتقويم</span>
+          </div>
+        </div>
+        <div class="module-title-row">
+          <div>
+            <h2 class="module-heading">المفاهيم الأربعة والعلاقة الإجرائية بينها</h2>
+            <p class="module-sub">قاعدة الحفظ السريع: الاختبار (أضيقها) ← القياس (رقم) ← التقييم (حكم وتحليل) ← التقويم (أشملها + علاج وتطوير)</p>
+          </div>
+          <button type="button" class="review-toggle-btn" data-mod="m1" onclick="toggleModuleReview('m1')">تمت المراجعة ✓</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>المصطلح</th>
+                <th>النطاق والطبيعة</th>
+                <th>التعريف المختصر والمحك</th>
+                <th>الهدف المباشر</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. الاختبار (<bdi dir="ltr">Test</bdi>)</strong></td>
+                <td><span class="tag-chip slate">أضيق المصطلحات</span></td>
+                <td>مجموعة أسئلة أو مثيرات مقننة تُقدم للاستجابة عنها (<span class="recall-term" onclick="revealTerm(this)">إحدى أدوات التقييم</span>).</td>
+                <td>الحصول على استجابة الطالب تمهيداً لإعطائه قيمة عددية.</td>
+              </tr>
+              <tr>
+                <td><strong>2. القياس (<bdi dir="ltr">Measurement</bdi>)</strong></td>
+                <td><span class="tag-chip slate">بيانات كمية فقط</span></td>
+                <td>عملية جمع بيانات كمية وإعطاء <span class="recall-term" onclick="revealTerm(this)">قيمة رقمية (درجة)</span> لصفة أو سمة وفق مقياس متفق عليه.</td>
+                <td>وصف الأداء بالأرقام بموضوعية دون إصدار حكم بالنجاح أو الفشل.</td>
+              </tr>
+              <tr>
+                <td><strong>3. التقييم (<bdi dir="ltr">Assessment</bdi>)</strong></td>
+                <td><span class="tag-chip">تحليل كمي ونوعي</span></td>
+                <td>جمع وتحليل المعلومات (اختبارات، ملاحظة، مقابلة) لتحديد <span class="recall-term" onclick="revealTerm(this)">نقاط القوة والضعف</span> وإصدار تقدير أو حكم وفق معيار.</td>
+                <td>تحديد الاستحقاق والتسكين التربوي وفهم الحالة بصورة شاملة مستمرة.</td>
+              </tr>
+              <tr>
+                <td><strong>4. التقويم (<bdi dir="ltr">Evaluation</bdi>)</strong></td>
+                <td><span class="tag-chip teal">أشمل المصطلحات</span></td>
+                <td>عملية <span class="recall-term" onclick="revealTerm(this)">تشخيصية وقائية علاجية</span> مستمرة توظف البيانات لتعديل الظاهرة واتخاذ قرارات التحسين.</td>
+                <td>تحسين التعليم والتعلم وعلاج أوجه القصور وإثراء نقاط القوة.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Interactive Example: Student Mohamed -->
+        <div class="sim-box">
+          <div class="sim-header">
+            <strong>محاكي المثال التطبيقي من المقرر: الطالب «محمد» حصل على <bdi dir="ltr">70</bdi> درجة في العلوم</strong>
+            <div class="sim-tabs" role="group" aria-label="اختر الدرجة النهائية للاختبار">
+              <button type="button" class="sim-tab active" data-mohamed="75" onclick="setMohamedScale(75, this)">الدرجة العظمى = 75</button>
+              <button type="button" class="sim-tab" data-mohamed="100" onclick="setMohamedScale(100, this)">الدرجة العظمى = 100</button>
+              <button type="button" class="sim-tab" data-mohamed="200" onclick="setMohamedScale(200, this)">الدرجة العظمى = 200</button>
+            </div>
+          </div>
+          <div id="mohamed-output" class="sim-result verdict-ok">
+            <strong>الاختبار:</strong> أسئلة مادة العلوم وتصحيحها. | <strong>القياس:</strong> 70 درجة (رقم مجرد لا يعني تفوقاً ولا تأخراً). | <strong>التقييم:</strong> محمد <strong>متفوق جداً</strong> على زملائه (70 من 75). | <strong>التقويم:</strong> تعزيز نقاط قوته وإثراؤها.
+          </div>
+        </div>
+      </article>
+
+      <!-- MODULE 02 -->
+      <article class="module-section" id="mod-m2" data-module="m2">
+        <div class="dossier-bar">
+          <div class="dossier-bar-start">
+            <span class="index-num">02</span>
+            <span class="dossier-pill">الإطار التربوي</span>
+            <span class="dossier-meta">الأهداف، الأسس الثمانية، الخطوات السبع، وأنواع التقييم</span>
+          </div>
+        </div>
+        <div class="module-title-row">
+          <div>
+            <h2 class="module-heading">لماذا وكيف ومتى نقوم التقييم والتقويم؟</h2>
+            <p class="module-sub">الأغراض، المبادئ الثمانية للتقويم الحديث، خطواته التنفيذية، وأنواعه حسب التوقيت والتربية الخاصة</p>
+          </div>
+          <button type="button" class="review-toggle-btn" data-mod="m2" onclick="toggleModuleReview('m2')">تمت المراجعة ✓</button>
+        </div>
+
+        <div class="card-grid-3">
+          <div class="figure-card">
+            <h3 class="card-title">أهداف التقييم في التربية الخاصة <span class="tag-chip">8 أهداف</span></h3>
+            <ul class="dense-list">
+              <li>تصنيف الطلبة في فئات متجانسة وتحديد موقعهم على <span class="recall-term" onclick="revealTerm(this)">منحنى التوزيع الطبيعي</span>.</li>
+              <li>إعداد <span class="recall-term" onclick="revealTerm(this)">الخطط التربوية الفردية (IEP)</span> وبرامج تعديل السلوك والحكم على فعاليتها.</li>
+              <li>تحويل الطلبة للبيئات التربوية المناسبة، وإعداد الوسائل التكنولوجية الخاصة بكل فئة.</li>
+              <li>برامج الوقاية من الإعاقة، وتحقيق <span class="recall-term" onclick="revealTerm(this)">الكفاءة الشخصية</span> (الاستقلالية) و<span class="recall-term" onclick="revealTerm(this)">الاجتماعية</span>.</li>
+            </ul>
+          </div>
+
+          <div class="figure-card">
+            <h3 class="card-title">الأغراض الخمسة للتقويم التربوي <span class="tag-chip slate">شامل</span></h3>
+            <ul class="dense-list">
+              <li><strong>تعليمية:</strong> للمعلم (قبلي/تقدم/قوة وضعف)، للمتعلم (دافعية/تغذية راجعة فورية)، للمنهج (صلاحيته).</li>
+              <li><strong>تشخيصية (3 مراحل):</strong> تعيين من لديهم صعوبة (مقارنة التحصيل بالذكاء + البروفيل)، تحديد طبيعة الصعوبة ونقاط القوة، تحديد عوامل الضعف.</li>
+              <li><strong>توجيه وإرشاد:</strong> مساعدة الطالب على اختيار التخصص والمهنة وفق قدراته الحقيقية.</li>
+              <li><strong>إدارية:</strong> الانتقاء والتوزيع بديلاً عن النظرة الاصطفائية (تأمين التعليم الأساسي للجميع).</li>
+              <li><strong>بحثية:</strong> اختبار الفرضيات التجريبية بالقياس القبلي والبعدي.</li>
+            </ul>
+          </div>
+
+          <div class="figure-card">
+            <h3 class="card-title">الأسس الثمانية وخطوات التقويم السبع <span class="tag-chip teal">مهم جداً</span></h3>
+            <ul class="dense-list">
+              <li><strong>الأسس الـ 8:</strong> ارتباطه بأهداف محددة؛ اختيار الأداة الأنسب (موضوعية ومقالية معاً)؛ تنوع الأدوات؛ معرفة قوة وضعف الأداة؛ <span class="recall-term" onclick="revealTerm(this)">شامل</span> لكل عناصر العملية؛ <span class="recall-term" onclick="revealTerm(this)">مستمر</span>؛ وسيلة لغاية وليس غاية؛ وفق خطة منظمة.</li>
+              <li><strong>الخطوات الـ 7:</strong> (1) تحديد الأهداف ← (2) تحديد المجالات ← (3) تحديد الوسائل وتهيئة المطبقين ← (4) التنفيذ الفعلي ← (5) تحليل البيانات واستخلاص النتائج ← (6) التعديل وتقديم المقترحات ← (7) <span class="recall-term" onclick="revealTerm(this)">تجريب المقترحات والحلول</span>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Interactive Type Switcher -->
+        <div class="sim-box">
+          <div class="sim-header">
+            <strong>مستكشف أنواع التقييم (اضغط للتبديل والمقارنة السريعة)</strong>
+            <div class="sim-tabs" role="group" aria-label="أنواع التقييم">
+              <button type="button" class="sim-tab active" data-evaltab="time" onclick="switchEvalTab('time', this)">حسب وقت الإجراء (4 أنواع)</button>
+              <button type="button" class="sim-tab" data-evaltab="sped" onclick="switchEvalTab('sped', this)">في التربية الخاصة (4 أساليب)</button>
+              <button type="button" class="sim-tab" data-evaltab="center" onclick="switchEvalTab('center', this)">في المراكز الخاصة (الأولي والمتعدد vs الواحد)</button>
+            </div>
+          </div>
+          <div id="eval-tab-content">
+            <!-- Populated by JS on load and click -->
+          </div>
+        </div>
+      </article>
+
+      <!-- MODULE 03 -->
+      <article class="module-section" id="mod-m3" data-module="m3">
+        <div class="dossier-bar">
+          <div class="dossier-bar-start">
+            <span class="index-num">03</span>
+            <span class="dossier-pill">الأدوات والمقاييس</span>
+            <span class="dossier-meta">الاختبارات، قوائم الميول والشخصية، السلالم، الاستبيان، والمقابلات</span>
+          </div>
+        </div>
+        <div class="module-title-row">
+          <div>
+            <h2 class="module-heading">أدوات ووسائل التقييم: الاختبارية وغير الاختبارية</h2>
+            <p class="module-sub">وسائل اختبارية (تحريرية مقالية وموضوعية، شفوية، عملية أدائية) + وسائل غير اختبارية (سجلات قصصية، مقاييس تقدير، مقاييس نفسية)</p>
+          </div>
+          <button type="button" class="review-toggle-btn" data-mod="m3" onclick="toggleModuleReview('m3')">تمت المراجعة ✓</button>
+        </div>
+
+        <div class="card-grid-auto">
+          <div class="figure-card">
+            <h3 class="card-title">1. الاختبارات <span class="tag-chip slate">تصنيف متجانس</span></h3>
+            <p>تقيس الذكاء والقدرات والقابليات لتصنيف الطلبة في فئات متجانسة؛ لأن دمج الأذكياء مع بطيئي التعلم في منهج واحد يحبط بطيئي التعلم (منهج صعب) أو يُسرب الأذكياء (منهج سهل).</p>
+          </div>
+
+          <div class="figure-card">
+            <h3 class="card-title">2. قوائم الميول <span class="tag-chip">سترونج وكودر</span></h3>
+            <ul class="dense-list">
+              <li>تتبلور الميول بين سن <span class="recall-term" onclick="revealTerm(this)">10 إلى 14 سنة</span> (توجيه الطالب للفرع العلمي/الأدبي/المهني الحقيقي).</li>
+              <li><strong>أشهرها:</strong> قوائم <span class="recall-term" onclick="revealTerm(this)">سترونج</span> للميول المهنية، و<span class="recall-term" onclick="revealTerm(this)">سجل كودر للتفضيل</span> (من الإعدادية للراشدين).</li>
+              <li><strong>بطاريات كودر تقيس 3 جوانب:</strong> مهنية (<bdi dir="ltr">10</bdi> مجالات)، وظيفية (<bdi dir="ltr">38</bdi> وظيفة)، وشخصية (<bdi dir="ltr">5</bdi> سمات).</li>
+            </ul>
+          </div>
+
+          <div class="figure-card">
+            <h3 class="card-title">3. قوائم الشخصية <span class="tag-chip teal">أيزنك ورورشاخ</span></h3>
+            <ul class="dense-list">
+              <li><strong>أيزنك للشخصية (<bdi dir="ltr">EPQ - 1976</bdi>):</strong> <span class="recall-term" onclick="revealTerm(this)">101 عبارة</span> تغطي 5 مجالات: الانبساط، العصابية، <span class="recall-term" onclick="revealTerm(this)">الذهانية، الإجرام، والكذب</span>.</li>
+              <li><strong>رورشاخ لبقع الحبر:</strong> اختبار إسقاطي من <span class="recall-term" onclick="revealTerm(this)">10 بطاقات</span> متماثلة (<bdi dir="ltr">5</bdi> أسود ورمادي، <bdi dir="ltr">2</bdi> بلمسات حمراء، <bdi dir="ltr">3</bdi> ظلال ملونة) يكشف التفكير والصراعات والقلق.</li>
+            </ul>
+          </div>
+
+          <div class="figure-card">
+            <h3 class="card-title">4. السلالم والاستبيان والمقابلات <span class="tag-chip slate">ميداني</span></h3>
+            <ul class="dense-list">
+              <li><strong>سلالم الاتجاهات:</strong> قياس المواقف بـ (نعم/لا أو أوافق/لا أوافق).</li>
+              <li><strong>الاستبيان:</strong> أسئلة مكتوبة ترسل باليد أو البريد.</li>
+              <li><strong>المقابلة:</strong> استبيان شفوي وعلاقة مهنية وجهاً لوجه؛ تنقسم إلى <span class="recall-term" onclick="revealTerm(this)">مبدئية</span> (تمهيد وبناء ثقة) و<span class="recall-term" onclick="revealTerm(this)">قصيرة</span> (لحل مشكلة محددة).</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- MODULE 04 -->
+      <article class="module-section" id="mod-m4" data-module="m4">
+        <div class="dossier-bar">
+          <div class="dossier-bar-start">
+            <span class="index-num">04</span>
+            <span class="dossier-pill">المقاييس الكبرى</span>
+            <span class="dossier-meta">ستانفورد بينيه (الصورة الخامسة) + مقياس فاينلاند للسلوك التكيفي</span>
+          </div>
+        </div>
+        <div class="module-title-row">
+          <div>
+            <h2 class="module-heading">مقياس ستانفورد بينيه (<bdi dir="ltr">SB5</bdi>) ومقياس فاينلاند</h2>
+            <p class="module-sub">الأقدم والأكثر شيوعاً لقياس الذكاء (2 إلى +85 سنة) ومقياس السلوك التكيفي المرجعي</p>
+          </div>
+          <button type="button" class="review-toggle-btn" data-mod="m4" onclick="toggleModuleReview('m4')">تمت المراجعة ✓</button>
+        </div>
+
+        <div class="card-grid-2">
+          <div class="figure-card">
+            <h3 class="card-title">بطاقة هوية ستانفورد بينيه (ط 5) <span class="tag-chip">تاريخ وبنية</span></h3>
+            <ul class="dense-list">
+              <li><strong>التطور:</strong> <span class="recall-term" onclick="revealTerm(this)">1904</span> بينيه وسيمون في فرنسا (30 فقرة، 3–11 سنة) ← <span class="recall-term" onclick="revealTerm(this)">1916</span> تطوير تيرمان وميريل بجامعة ستانفورد.</li>
+              <li><strong>المدى العمري:</strong> من <span class="recall-term" onclick="revealTerm(this)">سنتين إلى 85 سنة فما فوق</span> (يقيس التطور النمائي والتدهور).</li>
+              <li><strong>الأساس النظري:</strong> نظرية <span class="recall-term" onclick="revealTerm(this)">كاتل وهورن</span> (الذكاء السائل والذكاء المتبلور).</li>
+              <li><strong>المخرجات:</strong> <span class="recall-term" onclick="revealTerm(this)">4 نسب ذكاء</span> (الكلية، غير اللفظية، اللفظية، والبطارية المختصرة).</li>
+              <li><strong>التكوين:</strong> 5 عوامل × مجالين (لفظي وغير لفظي) = <span class="recall-term" onclick="revealTerm(this)">10 اختبارات فرعية</span> في 3 كتب (1: تحديد المسار، 2: غير اللفظي، 3: اللفظي).</li>
+            </ul>
+          </div>
+
+          <div class="figure-card">
+            <h3 class="card-title">العوامل الخمسة في <bdi dir="ltr">SB5</bdi> + أبعاد فاينلاند <span class="tag-chip teal">مقارنة</span></h3>
+            <ul class="dense-list">
+              <li><strong>1. الاستدلال السائل (<bdi dir="ltr">FR</bdi>):</strong> اكتشاف العلاقات (استنباطي واستقرائي) — مدخله: سلاسل الأشياء/المصفوفات.</li>
+              <li><strong>2. المعرفة (<bdi dir="ltr">KN</bdi>):</strong> المعلومات العامة المكتسبة (الذكاء المتبلور) — مدخله: المفردات، السخافات المصورة واللفظية.</li>
+              <li><strong>3. الاستدلال الكمي (<bdi dir="ltr">QR</bdi>):</strong> استخدام الأرقام في حل المشكلات الجديدة.</li>
+              <li><strong>4. المعالجة البصرية المكانية (<bdi dir="ltr">VS</bdi>):</strong> إدراك الأنماط والموقع والاتجاه (لوحة الأشكال، تشكيل الأنماط).</li>
+              <li><strong>5. الذاكرة العاملة (<bdi dir="ltr">WM</bdi>):</strong> فحص وربط المعلومات قصيرة المدى (مدى المكعبات، ذاكرة الجمل، آخر كلمة).</li>
+              <li><strong>فاينلاند (<bdi dir="ltr">Vineland</bdi>):</strong> <span class="recall-term" onclick="revealTerm(this)">التواصل</span> (استقبالي/تعبيري/قراءة وكتابة) • <span class="recall-term" onclick="revealTerm(this)">الحياة اليومية</span> (ذاتية/منزلية/مجتمعية) • <span class="recall-term" onclick="revealTerm(this)">التنشئة الاجتماعية</span> (علاقات/لعب/مسايرة) • <span class="recall-term" onclick="revealTerm(this)">الحركية</span> (كبيرة/دقيقة) + السلوك غير التكيفي.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Interactive Stanford-Binet Rules Simulator -->
+        <div class="sim-box">
+          <div class="sim-header">
+            <strong>محاكي قواعد التطبيق في ستانفورد بينيه (الأساس، السقف، التراجع، والتوقف)</strong>
+            <div class="sim-tabs" role="group" aria-label="نوع القاعدة">
+              <button type="button" class="sim-tab active" data-sb="levels" onclick="setSbMode('levels', this)">قواعد المستويات (الأساس والسقف)</button>
+              <button type="button" class="sim-tab" data-sb="routing" onclick="setSbMode('routing', this)">كتاب تحديد المسار (التراجع والتوقف)</button>
+            </div>
+          </div>
+          <div id="sb-sim-body">
+            <div id="sb-levels-panel" class="card-inner split-on-wide" style="align-items: center;">
+              <div>
+                <div class="field-group">
+                  <label class="field-label" for="sb-score-range">اختر الدرجة التي حصل عليها المفحوص في وحدة الاختبار (من 0 إلى 6):</label>
+                  <input type="range" id="sb-score-range" min="0" max="6" value="2" oninput="evaluateSbLevel(this.value)">
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+                  <span>0 (صفر)</span><span>2 (الحد الحرج)</span><span>3</span><span>6 (الدرجة الكاملة)</span>
+                </div>
+                <label class="check-item" style="margin-top: var(--space-sm);">
+                  <input type="checkbox" id="sb-is-entry" onchange="evaluateSbLevel(document.getElementById('sb-score-range').value)">
+                  هذه هي وحدة المستوى المدخلي (نقطة البداية)
+                </label>
+              </div>
+              <div id="sb-level-result" class="sim-result"></div>
+            </div>
+            <div id="sb-routing-panel" class="card-grid-2" style="display: none;">
+              <div class="aside-box">
+                <strong>قاعدة التراجع (في كتاب تحديد المسار):</strong>
+                <p style="margin: var(--space-xs) 0 0 0;">إذا حصل المفحوص على <strong>صفر</strong> في أي من <strong>البندين الأولين</strong> من نقطة البداية ← ارجع فوراً لنقطة البداية الأدنى السابقة (مثلاً من عمر 10–17 ببند 15 إلى عمر 5–9 ببند 10).</p>
+              </div>
+              <div class="aside-box">
+                <strong>قاعدة التوقف ونقاط الأساس:</strong>
+                <p style="margin: var(--space-xs) 0 0 0;">• <strong>التوقف:</strong> لا تستمر إذا حصل على صفر في البنود (1، 2، 3) أو <strong>4 أصفار متتالية</strong> في البنود التالية.<br>• <strong>نقاط الأساس:</strong> تُضاف عن البنود السهلة التي لم تُطبق قبل أدنى نقطة بداية (نقاط الأساس + المكتسبة = الدرجة الخام).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- MODULE 05 -->
+      <article class="module-section" id="mod-m5" data-module="m5">
+        <div class="dossier-bar">
+          <div class="dossier-bar-start">
+            <span class="index-num">05</span>
+            <span class="dossier-pill">الممارسة المهنية</span>
+            <span class="dossier-meta">أخصائي التربية الخاصة، فريق القياس والتشخيص، والمعايير العالمية</span>
+          </div>
+        </div>
+        <div class="module-title-row">
+          <div>
+            <h2 class="module-heading">الأخصائي المؤهل، قواعد الفريق، والمعايير الحقوقية العالمية</h2>
+            <p class="module-sub">الشروط المهنية والنفسية للأخصائي، القواعد الإلزامية العشر للتشخيص، وأطر <bdi dir="ltr">ICF / CRPD / ADA / IDEA</bdi></p>
+          </div>
+          <button type="button" class="review-toggle-btn" data-mod="m5" onclick="toggleModuleReview('m5')">تمت المراجعة ✓</button>
+        </div>
+
+        <div class="card-grid-2">
+          <div class="figure-card">
+            <h3 class="card-title">الأخصائي: الإعداد + الخصائص النفسية + المهام <span class="tag-chip">11 مهمة</span></h3>
+            <ul class="dense-list">
+              <li><strong>المؤهل والتدريب:</strong> شهادة في (علم النفس، التربية الخاصة، العلاج الوظيفي/الطبيعي، أو التخاطب) + تدريب عملي وملاحظة وتفسير مقاييس (<bdi dir="ltr">SB5</bdi>، بيبودي، فاينلاند) + تقنية (<bdi dir="ltr">SPSS</bdi>).</li>
+              <li><strong>7 خصائص نفسية:</strong> الصبر والتحمل العاطفي، التعاطف، <span class="recall-term" onclick="revealTerm(this)">الموضوعية والحيادية</span>، الملاحظة الدقيقة، التواصل الفعال، المرونة والإبداع، العمل تحت الضغط والأخلاقيات (السرية وعدم إعطاء وعود غير واقعية).</li>
+              <li><strong>أبرز المهام:</strong> القياس الرسمي وغير الرسمي، التقارير النفسية، متابعة المستجدين والسلوك، المشاركة في <span class="recall-term" onclick="revealTerm(this)">الخطة التربوية الفردية</span>، الإحالة للطبيب النفسي، التوعية وإعادة التشخيص.</li>
+            </ul>
+          </div>
+
+          <div class="figure-card">
+            <h3 class="card-title">قواعد فريق القياس والتشخيص <span class="tag-chip teal">محل أسئلة امتحان</span></h3>
+            <ul class="dense-list">
+              <li><strong>تشكيل الفريق:</strong> معلم التربية الخاصة + أخصائي نفسي (معلم تدريبات سلوكية) + <span class="recall-term" onclick="revealTerm(this)">ولي أمر الطفل</span> + من تستدعيه الحالة.</li>
+              <li><strong>شرط الموافقة:</strong> موافقة ولي الأمر <span class="recall-term" onclick="revealTerm(this)">خطياً</span>؛ عدم الرد خلال <span class="recall-term" onclick="revealTerm(this)">أسبوعين</span> يُعد إذناً بالموافقة.</li>
+              <li><strong>الضوابط:</strong> السرية التامة؛ أدوات مقننة (صدق وثبات) ومناسبة للبيئة؛ عدم الاكتفاء بمقياس واحد؛ تعدد المصادر (الأسرة، المعلم، الطالب).</li>
+              <li><strong>فترة الملاحظة:</strong> يوضع التلميذ تحت الملاحظة عند الحاجة لمدة <span class="recall-term" onclick="revealTerm(this)">فصل دراسي كامل</span> للتحقق من النتائج قبل التسكين النهائي.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>الإطار / المعيار العالمي</th>
+                <th>الجهة / النطاق</th>
+                <th>المحاور والمبادئ الجوهرية</th>
+                <th>الأهمية العملية</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>التصنيف الدولي <bdi dir="ltr">ICF</bdi></strong></td>
+                <td>منظمة الصحة العالمية</td>
+                <td>لا يقتصر على المرض؛ يجمع 6 عناصر: الحالة الصحية، وظائف الجسم وبنيته، النشاط، المشاركة، العوامل البيئية، والشخصية.</td>
+                <td>تقييم تفاعلي يربط قدرات الفرد ببيئته ومشاركته.</td>
+              </tr>
+              <tr>
+                <td><strong>اتفاقية <bdi dir="ltr">CRPD</bdi></strong></td>
+                <td>الأمم المتحدة</td>
+                <td>تضمن عدم التمييز والحق في الدمج والتعليم والصحة والعمل، وتحترم كرامة الفرد.</td>
+                <td>تنقل التقييم من <span class="recall-term" onclick="revealTerm(this)">النهج الطبي</span> إلى <span class="recall-term" onclick="revealTerm(this)">النهج الحقوقي</span>.</td>
+              </tr>
+              <tr>
+                <td><strong><bdi dir="ltr">ADA & IDEA</bdi></strong></td>
+                <td>الولايات المتحدة</td>
+                <td><bdi dir="ltr">ADA</bdi>: حقوق التوظيف والنقل والخدمات العامة. | <bdi dir="ltr">IDEA</bdi>: معايير تقييم الأطفال بالمدارس وضمان التعليم المناسب.</td>
+                <td>إطار قانوني ملزم لتوفير خدمات التربية الخاصة.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <!-- MODULE 06 -->
+      <article class="module-section" id="mod-m6" data-module="m6">
+        <div class="dossier-bar">
+          <div class="dossier-bar-start">
+            <span class="index-num">06</span>
+            <span class="dossier-pill">الفئة الأولى</span>
+            <span class="dossier-meta">تقييم وتشخيص الإعاقة العقلية والاتجاهات الخمسة والتصنيف المعاصر</span>
+          </div>
+        </div>
+        <div class="module-title-row">
+          <div>
+            <h2 class="module-heading">تقييم الإعاقة العقلية: المعايير، الفحوصات الطبية، والاتجاه التكاملي</h2>
+            <p class="module-sub">معايير الجمعية الأمريكية 1990، اختبارات <bdi dir="ltr">PKU</bdi>، انتقادات اختبارات الذكاء، والتصنيف حسب شدة الدعم</p>
+          </div>
+          <button type="button" class="review-toggle-btn" data-mod="m6" onclick="toggleModuleReview('m6')">تمت المراجعة ✓</button>
+        </div>
+
+        <div class="aside-box">
+          <div class="aside-title">محكات التشخيص الثلاثة (الجمعية الأمريكية للتخلف العقلي <bdi dir="ltr">AAMR 1990</bdi>)</div>
+          <p style="margin: 0;">1) انخفاض دال عن المتوسط في القدرات المعرفية بمقدار <span class="recall-term" onclick="revealTerm(this)"><bdi dir="ltr">-2</bdi> انحراف معياري</span> (نسبة ذكاء أقل من <bdi dir="ltr">70</bdi>) + 2) قصور في <span class="recall-term" onclick="revealTerm(this)">المهارات التكيفية</span> قياساً بالأقران (الاتصال، الرعاية الذاتية، الاجتماعية، الأكاديمية، العمل، التوجيه الذاتي...) + 3) أن يبدأ قبل سن <span class="recall-term" onclick="revealTerm(this)">18 سنة</span>. <strong>تنبيه:</strong> قصر التشخيص على الذكاء فقط أو التكيفي فقط خطأ فادح.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>الاتجاه التقييمي</th>
+                <th>ماذا يفحص؟ وأبرز الأدوات</th>
+                <th>نقاط وأرقام حرجة للامتحان</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. الاتجاه الطبي</strong></td>
+                <td>التاريخ الوراثي، ظروف الحمل، النمو الحسي والحركي، قياس <span class="recall-term" onclick="revealTerm(this)">محيط الرأس</span> (صغر/كبر الدماغ، الاستسقاء، داون)، واختبارات التمثيل الغذائي (<bdi dir="ltr">PKU</bdi>).</td>
+                <td>
+                  • <strong>حامض الفيريك:</strong> تغير البول للون <span class="recall-term" onclick="revealTerm(this)">الأخضر</span> = <bdi dir="ltr">PKU</bdi>.<br>
+                  • <strong>شريط حامض الفريك:</strong> مقارنة بلون اللوحة.<br>
+                  • <strong>اختبار غثري:</strong> دم من <span class="recall-term" onclick="revealTerm(this)">كعب الطفل</span> ← فينيلين <span class="recall-term" onclick="revealTerm(this)"><bdi dir="ltr">20 mg / 100 ml</bdi></span>.
+                </td>
+              </tr>
+              <tr>
+                <td><strong>2. الاتجاه السيكومتري</strong></td>
+                <td>مقاييس الذكاء (بينيه، وكسلر، المفردات المصورة) لتحديد الموقع على منحنى التوزيع الطبيعي.</td>
+                <td><strong>4 انتقادات:</strong> تغير الذكاء بالحالات الحدية؛ غير منصفة للطبقات المتدنية؛ ليست العامل الوحيد (تغفل التكيفي)؛ وكسلر وبينيه يتفقان في <span class="recall-term" onclick="revealTerm(this)">70% فقط</span> من الحالات.</td>
+              </tr>
+              <tr>
+                <td><strong>3. الاتجاه الاجتماعي</strong></td>
+                <td>تقييم الاستقلالية الشخصية وتحمل المسؤولية الاجتماعية مقارنة بأقران العمر.</td>
+                <td>يُعبر عنه بالسلوك التكيفي مثل <span class="recall-term" onclick="revealTerm(this)">مقياس فاينلاند</span>.</td>
+              </tr>
+              <tr>
+                <td><strong>4. الاتجاه التربوي</strong></td>
+                <td>تقييم الأداء التحصيلي والتربوي (اللغة، العدد، القراءة، الكتابة).</td>
+                <td>يكمل الأبعاد السابقة لتحديد الاحتياجات التعليمية الدقيقة.</td>
+              </tr>
+              <tr>
+                <td><strong>5. الاتجاه التكاملي</strong></td>
+                <td>يجمع الطبي + السيكومتري + الاجتماعي + التربوي في 5 عناصر (فحص نفسي &lt;70، تحصيل، طبي/رسم مخ وأشعة، بحث اجتماعي، <span class="recall-term" onclick="revealTerm(this)">تشخيص فارقي</span>).</td>
+                <td>يعمل عبر <span class="recall-term" onclick="revealTerm(this)">فريق متعدد التخصصات</span> يراعي السياق البيئي ويركز على <span class="recall-term" onclick="revealTerm(this)">نقاط القوة</span> (بدنية/فنية/موسيقية) لا الضعف فقط.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card-grid-2">
+          <div class="figure-card">
+            <h3 class="card-title">التصنيف المعاصر (إلغاء الوصمة) <span class="tag-chip teal">3 معايير دعم</span></h3>
+            <p style="margin: 0;">لم يعد يعتمد على نسبة الذكاء أو الأسباب الطبية ولا يطلق تسميات دائمة (بسيطة/قابلة للتدريب)، بل يقاس بدرجة الاحتياج للخدمات عبر: <strong>1) التكرار</strong> (ساعة/يوم/شهر) • <strong>2) مدى الدعم اليومي</strong> (نصف ساعة/6 ساعات يومياً vs ساعتين أسبوعياً) • <strong>3) نوع الدعم</strong> (جسمي جزئي/كامل، علاج وظيفي، نطقي).</p>
+          </div>
+          <div class="figure-card">
+            <h3 class="card-title">التقييم المهني (كلارك 1982) <span class="tag-chip">المرحلة الثانوية</span></h3>
+            <p style="margin: 0;">جانبان: <strong>الإعداد المهني</strong> (هوايات، تحمل العمل، النقود، الحركة) و<strong>التقييم المهني</strong> (عينات العمل الفعالة، البراعة اليدوية، المقابلات) للتنبؤ بالقدرة الوظيفية عبر مسار متدرج من السنة 1 و2 الثانوية حتى ما بعد الثانوية والمتابعة.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- MODULE 07 -->
+      <article class="module-section" id="mod-m7" data-module="m7">
+        <div class="dossier-bar">
+          <div class="dossier-bar-start">
+            <span class="index-num">07</span>
+            <span class="dossier-pill">الفئة الثانية</span>
+            <span class="dossier-meta">اضطراب طيف التوحد (<bdi dir="ltr">ASD</bdi>)، تأخر النطق، وتقييم الأطفال غير الناطقين</span>
+          </div>
+        </div>
+        <div class="module-title-row">
+          <div>
+            <h2 class="module-heading">اضطراب طيف التوحد (<bdi dir="ltr">DSM-5 & ICD-11</bdi>) وتقييم غير الناطقين</h2>
+            <p class="module-sub">المعايير التشخيصية العالمية، الأدوات الأربع، محطات النطق الطبيعية، ومؤشرات الخطر</p>
+          </div>
+          <button type="button" class="review-toggle-btn" data-mod="m7" onclick="toggleModuleReview('m7')">تمت المراجعة ✓</button>
+        </div>
+
+        <!-- Interactive DSM-5 Checker -->
+        <div class="sim-box">
+          <div class="sim-header">
+            <strong>مدقق معايير <bdi dir="ltr">DSM-5</bdi> التفاعلي لتشخيص اضطراب طيف التوحد (جرّب تحقق الشروط)</strong>
+            <button type="button" class="btn btn-sm btn-secondary" onclick="presetAsdExample()">تحميل مثال تشخيصي مستوفٍ</button>
+          </div>
+          <div class="card-grid-2">
+            <div>
+              <div class="field-label" style="margin-bottom: var(--space-xs);">أولاً: صعوبات التواصل والتفاعل الاجتماعي (يجب توفر <strong>جميعها 3/3</strong>)</div>
+              <div class="check-grid">
+                <label class="check-item"><input type="checkbox" class="asd-a" onchange="evaluateAsd()"> عجز في تبادل المشاعر والمشاركة الاجتماعية</label>
+                <label class="check-item"><input type="checkbox" class="asd-a" onchange="evaluateAsd()"> صعوبة استخدام وفهم الإشارات غير اللفظية (التواصل البصري/الإيماءات)</label>
+                <label class="check-item"><input type="checkbox" class="asd-a" onchange="evaluateAsd()"> صعوبة تكوين العلاقات الاجتماعية والتكيف مع المواقف</label>
+              </div>
+            </div>
+            <div>
+              <div class="field-label" style="margin-bottom: var(--space-xs);">ثانياً: أنماط سلوكية متكررة ومقيدة (يجب توفر <strong>2 على الأقل من 4</strong>)</div>
+              <div class="check-grid">
+                <label class="check-item"><input type="checkbox" class="asd-b" onchange="evaluateAsd()"> حركات أو كلمات متكررة (رفرفة اليدين/ترديد)</label>
+                <label class="check-item"><input type="checkbox" class="asd-b" onchange="evaluateAsd()"> التزام صارم بالروتين ومقاومة التغيير</label>
+                <label class="check-item"><input type="checkbox" class="asd-b" onchange="evaluateAsd()"> اهتمام شديد ومحدد بأشياء غير معتادة (أرقام/أشياء)</label>
+                <label class="check-item"><input type="checkbox" class="asd-b" onchange="evaluateAsd()"> ردود فعل حسية غير طبيعية (فرط أو نقص حساسية)</label>
+              </div>
+            </div>
+          </div>
+          <div class="filter-row">
+            <label class="check-item" style="flex: 1;"><input type="checkbox" id="asd-early" onchange="evaluateAsd()"> ظهرت الأعراض في الطفولة المبكرة</label>
+            <label class="check-item" style="flex: 1;"><input type="checkbox" id="asd-impact" onchange="evaluateAsd()"> تؤثر على الحياة اليومية والأداء الوظيفي/الاجتماعي (ولا تُفسر بإعاقة ذهنية أو تأخر عام)</label>
+          </div>
+          <div id="asd-verdict" class="sim-result">اختر المعايير أعلاه للتحقق من انطباق شروط التشخيص وفق <bdi dir="ltr">DSM-5</bdi>.</div>
+        </div>
+
+        <div class="card-grid-3">
+          <div class="figure-card">
+            <h3 class="card-title"><bdi dir="ltr">ICD-11</bdi> وأدوات التقييم الـ 4 <span class="tag-chip">التشخيص</span></h3>
+            <ul class="dense-list">
+              <li><strong><bdi dir="ltr">ICD-11</bdi>:</strong> يصنف التوحد ضمن اضطرابات النمو العصبي إلى 3 صور (مع/بدون ضعف لغة، مع/بدون إعاقة ذهنية، مرتبط بحالة طبية/وراثية).</li>
+              <li><strong><bdi dir="ltr">ADOS-2</bdi>:</strong> اختبار <span class="recall-term" onclick="revealTerm(this)">ملاحظة مباشر</span> للتفاعل والسلوك (به وحدات لغير الناطقين).</li>
+              <li><strong><bdi dir="ltr">ADI-R</bdi>:</strong> <span class="recall-term" onclick="revealTerm(this)">مقابلة تفصيلية</span> مع الوالدين.</li>
+              <li><strong><bdi dir="ltr">M-CHAT</bdi>:</strong> قائمة <span class="recall-term" onclick="revealTerm(this)">فحص مبكر</span> للأطفال الصغار.</li>
+              <li><strong><bdi dir="ltr">CARS</bdi>:</strong> مقياس لتحديد <span class="recall-term" onclick="revealTerm(this)">شدة التوحد</span>.</li>
+            </ul>
+          </div>
+
+          <div class="figure-card">
+            <h3 class="card-title">محطات النطق وعلامات الخطر <span class="tag-chip slate">التخاطب</span></h3>
+            <ul class="dense-list">
+              <li><strong>6–12 شهراً:</strong> المناغاة ← <strong>خطر قبل السنة:</strong> عدم الاستجابة للاسم/الأصوات، غياب المناغاة، ضعف التواصل البصري.</li>
+              <li><strong>سنة:</strong> كلمات مألوفة (ماما/بابا) ← <strong>خطر 1–2 سنة:</strong> لا كلمات مفهومة، الاعتماد الكامل على الإشارات.</li>
+              <li><strong>2–3 سنوات:</strong> جمل قصيرة ← <strong>خطر:</strong> حصيلة محدودة جداً، كلام غير مفهوم، أو <strong>تراجع مهارات مكتسبة</strong>.</li>
+              <li><strong>الأكثر استدعاءً للتخاطب:</strong> تأخر النطق، صعوبة نطق الحروف، التأتأة، اضطرابات اللغة الاستقبالية/التعبيرية، مشكلات الصوت والتواصل النمائي.</li>
+            </ul>
+          </div>
+
+          <div class="figure-card">
+            <h3 class="card-title">تقييم غير الناطقين ومحدودي الكلام <span class="tag-chip teal">مهم</span></h3>
+            <ul class="dense-list">
+              <li><strong>التعريف:</strong> &lt;18 شهراً = ما قبل الكلام | <span class="recall-term" onclick="revealTerm(this)">&gt; 18 شهراً</span> بلا أي كلمة = غير ناطق | <span class="recall-term" onclick="revealTerm(this)">≥ 30 شهراً</span> بأقل من <span class="recall-term" onclick="revealTerm(this)">50 كلمة</span> = كلام محدود.</li>
+              <li><strong>دراسة أمل:</strong> <span class="recall-term" onclick="revealTerm(this)">70%</span> من أطفال التوحد محدودي الكلام بعمر 4 سنوات تواصلوا بعبارات أو بطلاقة بعمر 8 سنوات.</li>
+              <li><strong>أدواتهم:</strong> مقاييس الذكاء غير اللفظي؛ <span class="recall-term" onclick="revealTerm(this)">ليتر الدولي للأداء</span> (من 3 سنوات بتعليمات تمثيلية)؛ <span class="recall-term" onclick="revealTerm(this)">بيبودي (4)</span> و<strong>أورتيز</strong> (النقر على الآيباد)؛ و<span class="recall-term" onclick="revealTerm(this)">مصفوفة التواصل</span>.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- MODULE 08 -->
+      <article class="module-section" id="mod-m8" data-module="m8">
+        <div class="dossier-bar">
+          <div class="dossier-bar-start">
+            <span class="index-num">08</span>
+            <span class="dossier-pill">الفئة الثالثة والدمج</span>
+            <span class="dossier-meta">تقييم صعوبات التعلم (<bdi dir="ltr">SLD</bdi>) والتشخيص التربوي وتقييم الدمج</span>
+          </div>
+        </div>
+        <div class="module-title-row">
+          <div>
+            <h2 class="module-heading">صعوبات التعلم (<bdi dir="ltr">SLD</bdi>) وتقييم الدمج التربوي</h2>
+            <p class="module-sub">معايير <bdi dir="ltr">DSM-5 & ICD-11</bdi>، التفاوت بين الذكاء والتحصيل، المستبعدات، وأهداف الدمج الخمسة</p>
+          </div>
+          <button type="button" class="review-toggle-btn" data-mod="m8" onclick="toggleModuleReview('m8')">تمت المراجعة ✓</button>
+        </div>
+
+        <div class="card-grid-2">
+          <div class="figure-card">
+            <h3 class="card-title">تشخيص صعوبات التعلم والمقاييس <span class="tag-chip">SLD</span></h3>
+            <ul class="dense-list">
+              <li><strong><bdi dir="ltr">DSM-5</bdi>:</strong> صعوبة مستمرة في القراءة/الكتابة/الرياضيات لا تتحسن رغم التدخل المناسب وتؤثر سلباً على الأداء الأكاديمي واليومي.</li>
+              <li><strong><bdi dir="ltr">ICD-11</bdi>:</strong> يحدد عسر القراءة (<span class="recall-term" onclick="revealTerm(this)"><bdi dir="ltr">Dyslexia</bdi></span>)، مشكلات الكتابة، وعسر الحساب (<span class="recall-term" onclick="revealTerm(this)"><bdi dir="ltr">Dyscalculia</bdi></span>).</li>
+              <li><strong>محك التفاوت:</strong> فارق واضح بين الذكاء العام (<bdi dir="ltr">WISC</bdi>) والتحصيل الأكاديمي (<bdi dir="ltr">Woodcock-Johnson</bdi>، <bdi dir="ltr">WIAT</bdi>).</li>
+              <li><strong>أدوات متخصصة ونموذج التدخل:</strong> مقياس كوفمان (<span class="recall-term" onclick="revealTerm(this)"><bdi dir="ltr">K-ABC</bdi></span>)، اختبار معالجة الأصوات (<span class="recall-term" onclick="revealTerm(this)"><bdi dir="ltr">CTOPP</bdi></span>)، ونموذج مراقبة الاستجابة للتدخل (<span class="recall-term" onclick="revealTerm(this)"><bdi dir="ltr">RTI</bdi></span>).</li>
+              <li><strong>المستبعدات قبل التشخيص:</strong> مشكلات بصرية/سمعية غير مصححة، نقص فرص التعلم (الغياب المتكرر)، الإعاقة الذهنية أو العصبية الشديدة.</li>
+              <li><strong>التدريس العلاجي الجيد:</strong> حوافز قوية + علاج فردي + تقويم مستمر لإشعار المتعلم بالنجاح انطلاقاً من مستواه الحالي.</li>
+            </ul>
+          </div>
+
+          <div class="figure-card">
+            <h3 class="card-title">تقييم الدمج التربوي وأهدافه الخمسة <span class="tag-chip teal">مفهوم أخلاقي</span></h3>
+            <ul class="dense-list">
+              <li><strong>مفهوم الدمج:</strong> إلحاق الأطفال ذوي الاحتياجات مع أقرانهم العاديين بالمدارس العامة مع تقديم الخدمات الخاصة المساندة؛ وهو التزام أخلاقي يرفض العزل ويزيل <span class="recall-term" onclick="revealTerm(this)">الوصمة الاجتماعية</span>.</li>
+              <li><strong>1. المسح والتعرف (<bdi dir="ltr">Screening</bdi>):</strong> يرفع معلم الفصل العادي مؤشرات القصور في القراءة/الكتابة/الحساب.</li>
+              <li><strong>2. التشخيص والاستحقاق (<bdi dir="ltr">Eligibility</bdi>):</strong> بأدوات رسمية (معيارية/إكلينيكية) وغير رسمية (منهج، تحليل أخطاء، محكية المرجع، ملف التلميذ).</li>
+              <li><strong>3. البرنامج والتسكين (<bdi dir="ltr">Placement</bdi>):</strong> قرار التسكين التربوي المناسب.</li>
+              <li><strong>4. الخطط التعليمية (<bdi dir="ltr">Instructional Planning</bdi>):</strong> وضع الخطة الفردية واستراتيجيات العلاج.</li>
+              <li><strong>5. التقويم (<bdi dir="ltr">Evaluation</bdi>):</strong> متابعة التقدم (يومي/أسبوعي/شهري) وتعديل الممارسات؛ لا يتوقف عند قرار الاستحقاق!</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- INTERACTIVE REVISION LAB -->
+      <section class="module-section" id="mod-lab" data-module="lab">
+        <div class="dossier-bar">
+          <div class="dossier-bar-start">
+            <span class="index-num">LAB</span>
+            <span class="dossier-pill">معمل الاختبار والاستذكار</span>
+            <span class="dossier-meta">20 بطاقة حفظ سريع + اختبار محاكي من 15 سؤالاً</span>
+          </div>
+        </div>
+        <div class="module-title-row">
+          <div>
+            <h2 class="module-heading">بطاقات المراجعة السريعة واختبار الامتحان التفاعلي</h2>
+            <p class="module-sub">ثبّت المعلومات والأرقام الحرجة ثم قيّم جاهزيتك الكاملة للامتحان</p>
+          </div>
+        </div>
+
+        <div class="card-grid-2">
+          <!-- Flashcards Panel -->
+          <div class="figure-card" style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div class="sim-header" style="border-bottom: none; padding-bottom: 0;">
+              <strong>بطاقات الاستذكار السريعة (<span id="fc-counter">1 / 20</span>)</strong>
+              <span class="tag-chip" id="fc-status-tag">جديدة</span>
+            </div>
+            <div class="flashcard-stage" id="flashcard-stage" tabindex="0" role="button" aria-label="انقر لقلب بطاقة الاستذكار" onclick="flipFlashcard()">
+              <div>
+                <div class="dossier-meta" id="fc-topic">المحور 01</div>
+                <div class="flashcard-q" id="fc-question">جاري التحميل...</div>
+              </div>
+              <div class="flashcard-a" id="fc-answer">جاري التحميل...</div>
+            </div>
+            <div class="flashcard-controls">
+              <div style="display: flex; gap: var(--space-sm);">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="prevFlashcard()">السابق</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="nextFlashcard()">التالي</button>
+              </div>
+              <div style="display: flex; gap: var(--space-sm);">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="markFlashcard('review')">تحتاج مراجعة ↻</button>
+                <button type="button" class="btn btn-positive btn-sm" onclick="markFlashcard('known')">أعرفها ✓</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quiz Panel -->
+          <div class="figure-card" style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div class="sim-header" style="border-bottom: none; padding-bottom: 0;">
+              <strong>اختبار المراجعة الشامل (<span id="quiz-progress">السؤال 1 من 15</span>)</strong>
+              <span class="tag-chip teal" id="quiz-score-pill">الدرجة: 0 / 15</span>
+            </div>
+            <div id="quiz-body">
+              <!-- Populated by JS -->
+            </div>
+            <div class="flashcard-controls">
+              <button type="button" class="btn btn-secondary btn-sm" id="quiz-prev-btn" onclick="prevQuizQuestion()">السابق</button>
+              <div style="display: flex; gap: var(--space-sm);">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="restartQuiz()">إعادة الاختبار</button>
+                <button type="button" class="btn btn-sm" id="quiz-next-btn" onclick="nextQuizQuestion()">السؤال التالي</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="source-footer">
+      <span>المصدر: مقرر «تقييم الأطفال ذوي الاحتياجات الخاصة — المستوى الثاني» (كافة الأرقام والمعايير مستخلصة مباشرة من المقرر).</span>
+      <span>لوحة مراجعة تفاعلية • يُحفظ تقدمك تلقائياً أثناء الجلسة</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const FLASHCARDS = [
+      { id: `fc1`, topic: `01 المفاهيم`, q: `ما الفرق الجوهري بين القياس والتقييم والتقويم في مثال الطالب محمد (70 درجة)؟`, a: `القياس = إعطاء الرقم 70 فقط؛ التقييم = الحكم بأنه متفوق (من 75) أو متأخر (من 200)؛ التقويم = وضع برنامج علاجي وتحسيني.` },
+      { id: `fc2`, topic: `01 المفاهيم`, q: `ما أضيق المصطلحات الأربعة وما أشملها؟`, a: `أضيقها: الاختبار (Test)؛ وأشملها: التقويم (Evaluation) لأنه عملية تشخيصية وقائية علاجية مستمرة.` },
+      { id: `fc3`, topic: `02 الأنواع`, q: `ما الفرق بين التقييم التمهيدي، البنائي، الختامي، والتتبعي؟`, a: `التمهيدي: قبل البدء لتحديد نقطة الانطلاق؛ البنائي: مستمر أثناء التدريس للتصحيح الفوري؛ الختامي: في نهاية المقرر للترفيع والشهادات؛ التتبعي: لمتابعة أثر المناهج وكفاءة الخريجين.` },
+      { id: `fc4`, topic: `02 الأنواع`, q: `ما أسلوب التقييم الذي يتضمن «اختبار ← تدريب/تلميحات ← إعادة اختبار»؟`, a: `التقييم الدينامي (يكشف كيف يفكر الطالب وقابليته للتغير المعرفي عبر التفاعل مع الفاحص).` },
+      { id: `fc5`, topic: `02 المراكز الخاصة`, q: `كم عدد الجلسات ومدتها في التقييم متعدد التخصصات، وما الفئة العمرية؟`, a: `من 4 إلى 6 جلسات، مدة كل جلسة 45 دقيقة، للتوحد والأهالي من سن 18 شهراً إلى 45 سنة (بينما التخصص الواحد يركز على مجال واحد بجلستين تقييميتين).` },
+      { id: `fc6`, topic: `03 الأدوات`, q: `في أي عمر تبدأ الميول المتخصصة بالتبلور؟ وما الجوانب الثلاثة لبطارية كودر؟`, a: `تتبلور بين 10 إلى 14 سنة. كودر تقيس: الاهتمامات المهنية (10 مجالات)، الوظيفية (38 وظيفة)، والشخصية (5 سمات).` },
+      { id: `fc7`, topic: `03 الأدوات`, q: `كم عدد عبارات اختبار أيزنك للشخصية (1976) وما الأبعاد الخمسة التي يقيسها؟`, a: `101 عبارة تغطي: الانبساط، العصابية، الذهانية، الإجرام، والكذب.` },
+      { id: `fc8`, topic: `03 الأدوات`, q: `مم يتكون اختبار رورشاخ لبقع الحبر؟`, a: `من 10 بطاقات متماثلة: 5 بالأسود وظلاله الرمادية، و2 بلمسات حمراء إضافية، و3 بظلال ملونة.` },
+      { id: `fc9`, topic: `04 ستانفورد بينيه`, q: `متى ظهر مقياس بينيه، ومتى عُدل ليصبح ستانفورد بينيه؟ وما المدى العمري للصورة الخامسة؟`, a: `ظهر 1904 (بينيه وسيمون، 30 فقرة، 3–11 سنة)، وعُدل 1916 (تيرمان وميريل بستانفورد). الصورة الخامسة تغطي من سنتين إلى 85 سنة فما فوق.` },
+      { id: `fc10`, topic: `04 ستانفورد بينيه`, q: `ما العوامل الخمسة في الصورة الخامسة من ستانفورد بينيه؟ وكم اختباراً فرعياً؟`, a: `الاستدلال السائل، المعرفة، الاستدلال الكمي، المعالجة البصرية المكانية، الذاكرة العاملة (× مجالين لفظي وغير لفظي = 10 اختبارات فرعية).` },
+      { id: `fc11`, topic: `04 ستانفورد بينيه`, q: `ما الفرق بين قاعدة الأساس وقاعدة السقف في ستانفورد بينيه؟`, a: `قاعدة الأساس: إذا حصل على درجتين أو أقل في مستوى مدخلي (أو 3 في المستوى 5)، عد فوراً للمستوى السابق. قاعدة السقف: إذا حصل على درجتين أو أقل على وحدة اختبار، توقف عن تطبيق هذا الاختبار الفرعي.` },
+      { id: `fc12`, topic: `05 الفريق`, q: `ماذا يحدث إذا لم يرد ولي الأمر على الإشعار الخطي للقياس والتشخيص خلال أسبوعين؟ وما مدة الملاحظة الفصلية؟`, a: `عدم الرد خلال أسبوعين يُعتبر إذناً بالموافقة. وتصل مدة الملاحظة عند الحاجة إلى فصل دراسي كامل للتحقق من النتائج.` },
+      { id: `fc13`, topic: `05 المعايير`, q: `ما الفرق الجوهري بين اتفاقية CRPD وتصنيف ICF؟`, a: `CRPD تركز على النهج الحقوقي وعدم التمييز والكرامة؛ بينما ICF تصنيف دولي يجمع الحالة الصحية ووظائف الجسم والنشاط والمشاركة والعوامل البيئية والشخصية.` },
+      { id: `fc14`, topic: `06 الإعاقة العقلية`, q: `ما محكات تشخيص الإعاقة العقلية الثلاثة وفق الجمعية الأمريكية 1990؟`, a: `1) انخفاض الذكاء بمقدار -2 انحراف معياري (أقل من 70)، 2) قصور في المهارات التكيفية، 3) البدء قبل سن 18 سنة.` },
+      { id: `fc15`, topic: `06 الإعاقة العقلية`, q: `ما اختبارات PKU الثلاثة، وما نسبة اتفاق وكسلر وبينيه؟`, a: `1) حامض الفيريك (تحول البول للأخضر)، 2) شريط حامض الفريك، 3) غثري (دم الكعب ← فينيلين 20 ملجم/100 مل). ويتفق وكسلر وبينيه في نحو 70% فقط من الحالات.` },
+      { id: `fc16`, topic: `06 الإعاقة العقلية`, q: `على ماذا يعتمد التصنيف المعاصر للإعاقة العقلية بدلاً من نسبة الذكاء؟`, a: `على درجة احتياج الفرد للدعم وفق 3 معايير: التكرار، مدى الدعم اليومي، ونوع الدعم (لتجنب الوصمة الاجتماعية).` },
+      { id: `fc17`, topic: `07 التوحد`, q: `كم بنداً يلزم لتشخيص التوحد في DSM-5 في المحور الأول والمحور الثاني؟`, a: `المحور الأول (التواصل والتفاعل الاجتماعي): يجب توفر جميعها (3 من 3). المحور الثاني (السلوكيات المتكررة والمقيدة): يجب توفر اثنين على الأقل (2 من 4) مع الظهور في الطفولة المبكرة.` },
+      { id: `fc18`, topic: `07 غير الناطقين`, q: `متى يُعد الطفل غير ناطق أو محدود الكلام؟ وما نسبة التحسن التي أظهرتها الدراسة بحلول سن الثامنة؟`, a: `غير ناطق: أكبر من 18 شهراً بلا كلمات؛ كلام محدود: 30 شهراً فأكثر بأقل من 50 كلمة. أظهرت الدراسة أن 70% من محدودي الكلام بعمر 4 سنوات تواصلوا بطلاقة أو عبارات بعمر 8 سنوات.` },
+      { id: `fc19`, topic: `08 صعوبات التعلم`, q: `ما أبرز أدوات ومستبعدات تشخيص صعوبات التعلم (SLD)؟`, a: `الأدوات: تفاوت الذكاء (WISC) والتحصيل (Woodcock-Johnson، WIAT)، وK-ABC، وCTOPP، ونموذج RTI. المستبعدات: المشكلات البصرية/السمعية غير المصححة، نقص فرص التعلم، والإعاقة الذهنية.` },
+      { id: `fc20`, topic: `08 الدمج`, q: `ما الأهداف الخمسة الرئيسية لتقييم الأطفال المستهدفين للدمج التربوي؟`, a: `1) المسح والتعرف، 2) التشخيص والاستحقاق، 3) برنامج التربية الخاصة والتسكين، 4) الخطط التعليمية، 5) التقويم المستمر.` }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: `حصل طالب على 70 درجة في اختبار العلوم؛ يعتبر الرقم «70» بمفرده تعبيراً عن:`,
+        opts: [`التقويم التربوي`, `القياس`, `التشخيص الفارقي`, `الاختبار التحصيلي`],
+        correct: 1,
+        exp: `القياس هو إعطاء قيمة رقمية مجردة (70 درجة)، بينما التقييم يحكم عليها (متفوق أو متأخر) مقارنة بالدرجة العظمى.`
+      },
+      {
+        q: `أي أنواع التقييم يُستخدم قبل بدء البرنامج التعليمي للكشف عن الخلفية المعرفية وتحديد نقطة الانطلاق؟`,
+        opts: [`التقييم التتبعي`, `التقييم البنائي`, `التقييم التمهيدي (القبلي)`, `التقييم الختامي`],
+        correct: 2,
+        exp: `التقييم التمهيدي (التشخيصي/القبلي) يسبق العملية التعليمية لتحديد مستويات التلاميذ ونقطة البدء.`
+      },
+      {
+        q: `تبدأ الميول المتخصصة لدى الفرد في التبلور عادة بين عمري:`,
+        opts: [`4 إلى 6 سنوات`, `6 إلى 9 سنوات`, `10 إلى 14 سنة`, `18 إلى 22 سنة`],
+        correct: 2,
+        exp: `وفق المقرر (تايلر 1964)، يبدأ تبلور حقل الاهتمامات والميول المتخصصة بين العاشرة والرابعة عشرة.`
+      },
+      {
+        q: `يتكون اختبار أيزنك للشخصية (EPQ) الصادر عام 1976 من:`,
+        opts: [`10 بطاقات حبر`, `30 فقرة متدرجة`, `101 عبارة تقيس 5 مجالات`, `38 وظيفة مهنية`],
+        correct: 2,
+        exp: `اختبار أيزنك يتكون من 101 عبارة تغطي الانبساط والعصابية والذهانية والإجرام والكذب (أما رورشاخ فمن 10 بطاقات).`
+      },
+      {
+        q: `في مقياس ستانفورد بينيه (الصورة الخامسة)، يُستخرج من الاختبار:`,
+        opts: [`نسبتا ذكاء فقط`, `4 نسب ذكاء و5 عوامل في مجالين`, `3 نسب ذكاء و6 عوامل`, `5 نسب ذكاء دون مجال غير لفظي`],
+        correct: 1,
+        exp: `يُستخرج 4 نسب ذكاء (كلية، غير لفظية، لفظية، بطارية مختصرة) عبر 5 عوامل في مجالين = 10 اختبارات فرعية.`
+      },
+      {
+        q: `إذا حصل المفحوص في مستوى مدخلي لستانفورد بينيه على درجتين أو أقل في وحدة اختبار، ماذا تفعل وفق قاعدة الأساس؟`,
+        opts: [`تتوقف عن التطبيق نهائياً`, `تنتقل للمستوى الأعلى`, `تعود فوراً للمستوى السابق وتطبق وحدة الاختبار لنفس الاختبار الفرعي`, `تمنحه الدرجة النهائية`],
+        correct: 2,
+        exp: `قاعدة الأساس تُلزم بالعودة الفورية للمستوى السابق عند الحصول على درجتين أو أقل في مستوى مدخلي.`
+      },
+      {
+        q: `إذا أُشعر ولي الأمر رسمياً لإجراء القياس والتشخيص ولم يصل رده، يُعتبر عدم وصول الإجابة إذناً بالموافقة بعد مرور:`,
+        opts: [`3 أيام`, `أسبوع واحد`, `أسبوعين`, `فصل دراسي كامل`],
+        correct: 2,
+        exp: `وفق قواعد القياس والتشخيص: عدم وصول إجابة ولي الأمر خلال أسبوعين من تاريخ الإشعار يُعتبر إذناً بالموافقة.`
+      },
+      {
+        q: `عند أخذ عينة دم من كعب الطفل في «اختبار غثري»، تشير النتيجة إلى وجود حالة PKU إذا بلغ مستوى الفينيلين في الدم:`,
+        opts: [`5 ملجم لكل 100 مل`, `10 ملجم لكل 100 مل`, `20 ملجم لكل 100 مل`, `50 ملجم لكل 100 مل`],
+        correct: 2,
+        exp: `في اختبار غثري يثبت وجود حالة PKU إذا وصل مستوى الفينيلين إلى 20 ملجم لكل 100 مل من الدم.`
+      },
+      {
+        q: `يتفق مقياس وكسلر للذكاء وستانفورد بينيه على تصنيف الأطفال ذوي الإعاقة العقلية في نحو:`,
+        opts: [`100% من الحالات`, `95% من الحالات`, `70% فقط من الحالات`, `40% من الحالات`],
+        correct: 2,
+        exp: `من أبرز انتقادات الاعتماد على اختبارات الذكاء وحدها أن وكسلر وبينيه يتفقان في حوالي 70% فقط من الحالات.`
+      },
+      {
+        q: `يركز التصنيف المعاصر للأشخاص ذوي الإعاقة العقلية على:`,
+        opts: [`نسبة الذكاء وحدها`, `الأسباب الطبية والوراثية فقط`, `درجة الاحتياج للدعم والخدمات (التكرار، المدى اليومي، النوع)`, `تصنيفهم إلى قابل للتدريب وقابل للتعلم`],
+        correct: 2,
+        exp: `التصنيف المعاصر يتجنب الوصمة ويعتمد على شدة وتكرار ومدى ونوع الدعم اليومي اللازم للاندماج.`
+      },
+      {
+        q: `لتشخيص اضطراب طيف التوحد وفق معايير DSM-5، يُشترط في المحور الثاني (الأنماط السلوكية المتكررة والمقيدة) توفر:`,
+        opts: [`بند واحد على الأقل`, `بندين على الأقل من أصل 4`, `جميع البنود الأربعة`, `لا يُشترط توفر أي بند`],
+        correct: 1,
+        exp: `المحور الأول (التواصل الاجتماعي) يشترط توفر الـ 3 جميعها، أما المحور الثاني (الأنماط المتكررة) فيشترط توفر اثنين على الأقل.`
+      },
+      {
+        q: `أي من الأدوات التالية تُعد أداة ملاحظة مباشرة متخصصة في تشخيص التوحد ولديها وحدات للأطفال غير الناطقين؟`,
+        opts: [`ADOS-2`, `EPQ`, `CTOPP`, `Kuder`],
+        correct: 0,
+        exp: `مقياس ADOS-2 (جدول الملاحظة التشخيصي للتوحد - الإصدار الثاني) هو اختبار ملاحظي مباشر يضم وحدات لغير الناطقين.`
+      },
+      {
+        q: `يُصنف الطفل بأنه «في مرحلة الكلام المحدود» إذا بلغ من العمر 30 شهراً أو أكثر وكان ينطق أقل من:`,
+        opts: [`5 كلمات`, `15 كلمة`, `50 كلمة`, `150 كلمة`],
+        correct: 2,
+        exp: `الطفل بعمر 30 شهراً فأكثر الذي ينطق أقل من 50 كلمة يكون دون النسبة المئوية العاشرة ويُعتبر في مرحلة الكلام المحدود.`
+      },
+      {
+        q: `أداة تقييم متخصصة تُستخدم في تشخيص صعوبات التعلم لقياس «معالجة الأصوات» هي:`,
+        opts: [`CARS`, `CTOPP`, `ADI-R`, `Rorschach`],
+        correct: 1,
+        exp: `CTOPP هو اختبار تشخيصي متخصص في قياس معالجة الأصوات ضمن بطاريات تشخيص صعوبات التعلم.`
+      },
+      {
+        q: `تحديد مدى أحقية الطفل لخدمات التربية الخاصة باستخدام اختبارات معيارية أو تحليل أخطاء المنهج يندرج تحت هدف الدمج المسمى:`,
+        opts: [`المسح والتعرف`, `التشخيص والاستحقاق`, `التسكين التربوي`, `الخطط التعليمية`],
+        correct: 1,
+        exp: `التشخيص والاستحقاق (Eligibility & Diagnosis) هو الهدف الثاني الذي يحدد طبيعة الصعوبة ومدى أحقية الطفل للخدمات.`
+      }
+    ];
+
+    let appState = {
+      reviewedModules: [],
+      activeRecallMode: false,
+      flashcardStatus: {},
+      quizBestScore: null,
+      quizAnswers: {}
+    };
+
+    let currentFilter = 'all';
+    let currentSearch = '';
+    let fcIndex = 0;
+    let quizIndex = 0;
+
+    function updateSyncStatus(text) {
+      const el = document.getElementById('sync-status');
+      if (el) el.textContent = text;
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+          updateSyncStatus('تم حفظ التقدم');
+        } catch (err) {
+          updateSyncStatus('وضع التصفح المحلي');
+        }
+      }
+    }
+
+    function updateKpis() {
+      const modCount = appState.reviewedModules.length;
+      const modPct = Math.round((modCount / 8) * 100);
+      const kpiMods = document.getElementById('kpi-modules');
+      const kpiModsBar = document.getElementById('kpi-modules-bar');
+      const kpiModsPct = document.getElementById('kpi-modules-pct');
+      if (kpiMods) kpiMods.textContent = modCount + ' / 8';
+      if (kpiModsBar) kpiModsBar.style.width = modPct + '%';
+      if (kpiModsPct) kpiModsPct.textContent = modPct + '% مكتمل';
+
+      const knownCount = Object.values(appState.flashcardStatus).filter(function(v) { return v === 'known'; }).length;
+      const cardPct = Math.round((knownCount / FLASHCARDS.length) * 100);
+      const kpiCards = document.getElementById('kpi-cards');
+      const kpiCardsBar = document.getElementById('kpi-cards-bar');
+      if (kpiCards) kpiCards.textContent = knownCount + ' / ' + FLASHCARDS.length;
+      if (kpiCardsBar) kpiCardsBar.style.width = cardPct + '%';
+
+      const kpiQuiz = document.getElementById('kpi-quiz');
+      const kpiQuizSub = document.getElementById('kpi-quiz-sub');
+      if (kpiQuiz) {
+        kpiQuiz.textContent = appState.quizBestScore !== null ? (appState.quizBestScore + ' / ' + QUIZ_QUESTIONS.length) : ('— / ' + QUIZ_QUESTIONS.length);
+      }
+      if (kpiQuizSub && appState.quizBestScore !== null) {
+        const pct = Math.round((appState.quizBestScore / QUIZ_QUESTIONS.length) * 100);
+        kpiQuizSub.textContent = 'أعلى نسبة تحقيق: ' + pct + '%';
+      }
+    }
+
+    function syncModuleReviewButtons() {
+      const buttons = document.querySelectorAll('.review-toggle-btn');
+      buttons.forEach(function(btn) {
+        const modId = btn.getAttribute('data-mod');
+        const section = document.getElementById('mod-' + modId);
+        const isReviewed = appState.reviewedModules.indexOf(modId) !== -1;
+        if (isReviewed) {
+          btn.classList.add('reviewed');
+          btn.textContent = 'مُراجَع بالكامل ✓';
+          if (section) section.classList.add('is-reviewed');
+        } else {
+          btn.classList.remove('reviewed');
+          btn.textContent = 'تحديد كمُراجَع ✓';
+          if (section) section.classList.remove('is-reviewed');
+        }
+      });
+    }
+
+    function toggleModuleReview(modId) {
+      const idx = appState.reviewedModules.indexOf(modId);
+      if (idx === -1) {
+        appState.reviewedModules.push(modId);
+      } else {
+        appState.reviewedModules.splice(idx, 1);
+      }
+      syncModuleReviewButtons();
+      updateKpis();
+      applyFilters();
+      persistState();
+    }
+
+    function applyRecallModeUI() {
+      const btn = document.getElementById('btn-recall');
+      if (appState.activeRecallMode) {
+        document.body.classList.add('active-recall-on');
+        if (btn) {
+          btn.setAttribute('aria-pressed', 'true');
+          btn.textContent = 'إظهار جميع المصطلحات المخفية';
+        }
+      } else {
+        document.body.classList.remove('active-recall-on');
+        document.querySelectorAll('.recall-term.revealed').forEach(function(el) {
+          el.classList.remove('revealed');
+        });
+        if (btn) {
+          btn.setAttribute('aria-pressed', 'false');
+          btn.textContent = 'وضع الاسترجاع النشط (إخفاء المصطلحات)';
+        }
+      }
+    }
+
+    function toggleActiveRecall() {
+      appState.activeRecallMode = !appState.activeRecallMode;
+      applyRecallModeUI();
+      persistState();
+    }
+
+    function revealTerm(el) {
+      if (!appState.activeRecallMode || !el) return;
+      el.classList.toggle('revealed');
+    }
+
+    function applyFilters() {
+      const sections = document.querySelectorAll('#modules-container > [data-module]');
+      let visibleCount = 0;
+      const query = currentSearch.trim().toLowerCase();
+
+      sections.forEach(function(sec) {
+        const mod = sec.getAttribute('data-module');
+        let matchesFilter = false;
+        if (currentFilter === 'all') {
+          matchesFilter = true;
+        } else if (currentFilter === 'unreviewed') {
+          matchesFilter = (mod !== 'lab') && (appState.reviewedModules.indexOf(mod) === -1);
+        } else {
+          matchesFilter = (mod === currentFilter);
+        }
+
+        let matchesSearch = true;
+        if (query.length > 0) {
+          const text = sec.textContent.toLowerCase();
+          matchesSearch = text.indexOf(query) !== -1;
+        }
+
+        if (matchesFilter && matchesSearch) {
+          sec.classList.remove('is-hidden');
+          visibleCount += 1;
+        } else {
+          sec.classList.add('is-hidden');
+        }
+      });
+
+      const emptyEl = document.getElementById('empty-state');
+      if (emptyEl) {
+        if (visibleCount === 0) emptyEl.classList.add('visible');
+        else emptyEl.classList.remove('visible');
+      }
+    }
+
+    function setFilter(filterVal) {
+      currentFilter = filterVal;
+      document.querySelectorAll('.filter-chip').forEach(function(chip) {
+        if (chip.getAttribute('data-filter') === filterVal) chip.classList.add('active');
+        else chip.classList.remove('active');
+      });
+      applyFilters();
+    }
+
+    function handleSearch(val) {
+      currentSearch = val || '';
+      applyFilters();
+    }
+
+    function resetFilters() {
+      currentSearch = '';
+      const searchEl = document.getElementById('search-input');
+      if (searchEl) searchEl.value = '';
+      setFilter('all');
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'انقر مجدداً لتأكيد المسح';
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = 'إعادة ضبط التقدم';
+      appState = {
+        reviewedModules: [],
+        activeRecallMode: false,
+        flashcardStatus: {},
+        quizBestScore: null,
+        quizAnswers: {}
+      };
+      quizIndex = 0;
+      fcIndex = 0;
+      syncModuleReviewButtons();
+      applyRecallModeUI();
+      updateKpis();
+      renderFlashcard();
+      renderQuiz();
+      applyFilters();
+      persistState();
+    }
+
+    /* Simulator 1: Mohamed's 70/x example */
+    function setMohamedScale(total, btn) {
+      document.querySelectorAll('[data-mohamed]').forEach(function(b) { b.classList.remove('active'); });
+      if (btn) btn.classList.add('active');
+      const out = document.getElementById('mohamed-output');
+      if (!out) return;
+      out.className = 'sim-result';
+      if (total === 75) {
+        out.classList.add('verdict-ok');
+        out.innerHTML = `<strong>الاختبار:</strong> أسئلة العلوم وتصحيحها. | <strong>القياس:</strong> 70 درجة (رقم مجرد). | <strong>التقييم:</strong> محمد <strong>متفوق جداً</strong> على زملائه (70 من 75). | <strong>التقويم:</strong> تعزيز نقاط قوته وإثراؤها.`;
+      } else if (total === 100) {
+        out.classList.add('verdict-warn');
+        out.innerHTML = `<strong>الاختبار:</strong> أسئلة العلوم وتصحيحها. | <strong>القياس:</strong> 70 درجة. | <strong>التقييم:</strong> أداء <strong>جيد / متوسط مرتفع</strong> (70 من 100). | <strong>التقويم:</strong> تحليل أخطاء الأسئلة المفقودة لمعالجة نقاط الضعف المحددة.`;
+      } else {
+        out.classList.add('verdict-alert');
+        out.innerHTML = `<strong>الاختبار:</strong> أسئلة العلوم وتصحيحها. | <strong>القياس:</strong> 70 درجة (الرقم لم يتغير!). | <strong>التقييم:</strong> محمد <strong>متأخر دراسياً</strong> (70 من 200). | <strong>التقويم:</strong> تشخيص الأسباب ووضع <strong>برنامج علاجي</strong> لتحسين مستواه الدراسي.`;
+      }
+    }
+
+    /* Simulator 2: Eval Types Tab */
+    function switchEvalTab(tabKey, btn) {
+      document.querySelectorAll('[data-evaltab]').forEach(function(b) { b.classList.remove('active'); });
+      if (btn) btn.classList.add('active');
+      const container = document.getElementById('eval-tab-content');
+      if (!container) return;
+
+      if (tabKey === 'time') {
+        container.innerHTML = `
+          <div class="card-grid-2">
+            <div class="aside-box"><strong>1. التمهيدي (التشخيصي/القبلي):</strong> يُجرى <em>قبل البدء</em> بالتعلم لتشخيص المتطلبات السابقة، تحديد مستوى كل تلميذ ونقطة البداية، والمقارنة لاحقاً بالنتائج البعدية.</div>
+            <div class="aside-box"><strong>2. البنائي (التكويني):</strong> يلازم العملية التعليمية <em>أثناء التدريس</em> وبعد كل وحدة لمتابعة النمو وتصحيح الأخطاء وعلاجها أولاً بأول قبل الانتقال للوحدة التالية.</div>
+            <div class="aside-box"><strong>3. الختامي (النهائي/التجميعي):</strong> في <em>نهاية الفصل أو العام</em> (كالثانوية العامة) لرصد العلامات والحكم بالنجاح والترفيع ومنح الشهادات وتقييم فاعلية المعلم والبرنامج.</div>
+            <div class="aside-box"><strong>4. التتبعي (<bdi dir="ltr">Follow-up</bdi>):</strong> <em>بعد التعميم أو التخرج</em> لمراقبة جودة المناهج الجديدة وآثارها المستمرة وكفاءة الخريجين للحصول على تغذية راجعة.</div>
+          </div>`;
+      } else if (tabKey === 'sped') {
+        container.innerHTML = `
+          <div class="card-grid-2">
+            <div class="aside-box"><strong>1. التقييم البيئي:</strong> ملاحظة الطفل في <em>بيئات متعددة</em> لتحديد أين تظهر الصعوبات وأين يتحسن الأداء وما التوقعات البيئية.</div>
+            <div class="aside-box"><strong>2. التقييم المباشر (المستند على المنهج):</strong> اختبارات سريعة من كتاب القراءة أو المنهج (مثل القراءة لدقيقة) لمقارنة الدقة والسرعة بالأقران وتعديل المنهج مباشرة.</div>
+            <div class="aside-box"><strong>3. التقييم الدينامي:</strong> يقوم على الحوار والتفاعل: <em>(اختبار ← تدريب/نماذج/تلميحات ← إعادة اختبار)</em> لمعرفة كيفية تفكير الطالب وقابليته للتغير المعرفي.</div>
+            <div class="aside-box"><strong>4. تحليل المهام (<bdi dir="ltr">Task Analysis</bdi>):</strong> تجزئة المهمة إلى خطوات ومهارات فرعية لمعرفة أين يقع التدني وما يجب تدريبه لاحقاً.</div>
+          </div>`;
+      } else {
+        container.innerHTML = `
+          <div class="card-grid-2">
+            <div class="aside-box"><strong>أولاً: التقييم الأولي بالمراكز الخاصة:</strong> يهدف لفهم القدرات ونقاط القوة لا الضعف فقط، وتحديد الإعاقة وشدتها ووضع خطة التدخل وإشراك الأسرة عبر 4 خطوات: مقابلة الوالدين، الملاحظة المباشرة في اللعب، تطبيق المقاييس الموحدة (معرفي، حركي، لغوي، اجتماعي، عناية بالذات)، ومراجعة التقارير الطبية.</div>
+            <div class="aside-box"><strong>ثانياً: المتعدد التخصصات vs التخصص الواحد:</strong><br>• <strong>متعدد التخصصات:</strong> (تحليل السلوك التطبيقي + تخاطب + علاج وظيفي) عبر <strong>4–6 جلسات (45 دقيقة للجلسة)</strong> للفئة من <strong>18 شهراً إلى 45 سنة</strong>.<br>• <strong>التخصص الواحد:</strong> يركز على تخصص واحد (نطق، وظيفي، سلوك، أو نفسي) عبر <strong>جلستين تقييميتين</strong> وجهاً لوجه.</div>
+          </div>`;
+      }
+    }
+
+    /* Simulator 3: Stanford-Binet Rules */
+    function setSbMode(mode, btn) {
+      document.querySelectorAll('[data-sb]').forEach(function(b) { b.classList.remove('active'); });
+      if (btn) btn.classList.add('active');
+      const levelsPanel = document.getElementById('sb-levels-panel');
+      const routingPanel = document.getElementById('sb-routing-panel');
+      const scoreRange = document.getElementById('sb-score-range');
+      if (!levelsPanel || !routingPanel) return;
+
+      if (mode === 'levels') {
+        levelsPanel.style.display = '';
+        routingPanel.style.display = 'none';
+        evaluateSbLevel(scoreRange ? scoreRange.value : 2);
+      } else {
+        levelsPanel.style.display = 'none';
+        routingPanel.style.display = '';
+      }
+    }
+
+    function evaluateSbLevel(val) {
+      const score = Number(val);
+      const isEntryEl = document.getElementById('sb-is-entry');
+      const isEntry = isEntryEl ? isEntryEl.checked : false;
+      const out = document.getElementById('sb-level-result');
+      if (!out) return;
+      out.className = 'sim-result';
+      if (isEntry) {
+        if (score <= 2) {
+          out.classList.add('verdict-alert');
+          out.innerHTML = `<strong>الدرجة = ${score}: تفعيل قاعدة الأساس!</strong><br>بما أنه مستوى مدخلي وحصل على درجتين أو أقل (أو 3 فأقل في المستوى الخامس)، <strong>عُد فوراً إلى المستوى السابق</strong> وطبق فقط وحدة الاختبار لنفس الاختبار الفرعي.`;
+        } else {
+          out.classList.add('verdict-ok');
+          out.innerHTML = `<strong>الدرجة = ${score}: استوفى نقطة الدخول!</strong><br>لا حاجة للرجوع؛ استمر في تطبيق المستويات الأعلى حتى تنطبق قاعدة السقف.`;
+        }
+      } else {
+        if (score <= 2) {
+          out.classList.add('verdict-warn');
+          out.innerHTML = `<strong>الدرجة = ${score}: تفعيل قاعدة السقف!</strong><br>لا تستمر في تطبيق هذا الاختبار الفرعي. انتقل لاستكمال وحدات بقية الاختبارات الفرعية حتى يستوفي كل منها قاعدة السقف (درجتين أو أقل).`;
+        } else {
+          out.classList.add('verdict-ok');
+          out.innerHTML = `<strong>الدرجة = ${score}: استمر للمستوى التالي!</strong><br>لم يتحقق السقف بعد؛ تابع التطبيق للمستوى الأعلى في هذا الاختبار الفرعي.`;
+        }
+      }
+    }
+
+    /* Simulator 4: DSM-5 ASD Checker */
+    function evaluateAsd() {
+      const aChecked = document.querySelectorAll('.asd-a:checked').length;
+      const bChecked = document.querySelectorAll('.asd-b:checked').length;
+      const earlyEl = document.getElementById('asd-early');
+      const impactEl = document.getElementById('asd-impact');
+      const early = earlyEl ? earlyEl.checked : false;
+      const impact = impactEl ? impactEl.checked : false;
+      const out = document.getElementById('asd-verdict');
+      if (!out) return;
+
+      out.className = 'sim-result';
+      if (aChecked === 3 && bChecked >= 2 && early && impact) {
+        out.classList.add('verdict-ok');
+        out.innerHTML = `<strong>تنطبق معايير <bdi dir="ltr">DSM-5</bdi> لتشخيص اضطراب طيف التوحد (<bdi dir="ltr">ASD</bdi>):</strong><br>تحقق المحور الأول بالكامل (${aChecked}/3)، والمحور الثاني (${bChecked}/4 ≥ 2)، مع الظهور في الطفولة المبكرة والأثر الوظيفي. يُنصح بتأكيد التشخيص بأدوات مثل <bdi dir="ltr">ADOS-2</bdi> و<bdi dir="ltr">ADI-R</bdi>.`;
+      } else {
+        const missing = [];
+        if (aChecked < 3) missing.push(`المحور الأول يتطلب توفر جميع البنود الـ 3 (المتوفر ${aChecked}/3)`);
+        if (bChecked < 2) missing.push(`المحور الثاني يتطلب 2 على الأقل (المتوفر ${bChecked}/4)`);
+        if (!early) missing.push(`شرط الظهور في الطفولة المبكرة`);
+        if (!impact) missing.push(`شرط التأثير الوظيفي/الاجتماعي واستبعاد التفسير الأفضل بإعاقة ذهنية`);
+        out.classList.add('verdict-warn');
+        out.innerHTML = `<strong>لم تكتمل شروط التشخيص بعد:</strong> ${missing.join(' • ')}.`;
+      }
+    }
+
+    function presetAsdExample() {
+      document.querySelectorAll('.asd-a').forEach(function(c) { c.checked = true; });
+      const bBoxes = document.querySelectorAll('.asd-b');
+      bBoxes.forEach(function(c, i) { c.checked = (i < 2); });
+      const earlyEl = document.getElementById('asd-early');
+      const impactEl = document.getElementById('asd-impact');
+      if (earlyEl) earlyEl.checked = true;
+      if (impactEl) impactEl.checked = true;
+      evaluateAsd();
+    }
+
+    /* Flashcards Lab */
+    function renderFlashcard() {
+      const card = FLASHCARDS[fcIndex];
+      const stage = document.getElementById('flashcard-stage');
+      const counter = document.getElementById('fc-counter');
+      const topic = document.getElementById('fc-topic');
+      const qEl = document.getElementById('fc-question');
+      const aEl = document.getElementById('fc-answer');
+      const tag = document.getElementById('fc-status-tag');
+
+      if (!card) return;
+      if (stage) stage.classList.remove('flipped');
+      if (counter) counter.textContent = (fcIndex + 1) + ' / ' + FLASHCARDS.length;
+      if (topic) topic.textContent = card.topic;
+      if (qEl) qEl.textContent = card.q;
+      if (aEl) aEl.textContent = card.a;
+
+      const status = appState.flashcardStatus[card.id];
+      if (tag) {
+        tag.className = 'tag-chip';
+        if (status === 'known') {
+          tag.classList.add('teal');
+          tag.textContent = 'متقنة ✓';
+        } else if (status === 'review') {
+          tag.textContent = 'تحتاج مراجعة ↻';
+        } else {
+          tag.classList.add('slate');
+          tag.textContent = 'انقر للقلب والإجابة';
+        }
+      }
+    }
+
+    function flipFlashcard() {
+      const stage = document.getElementById('flashcard-stage');
+      if (stage) stage.classList.toggle('flipped');
+    }
+
+    function nextFlashcard() {
+      fcIndex = (fcIndex + 1) % FLASHCARDS.length;
+      renderFlashcard();
+    }
+
+    function prevFlashcard() {
+      fcIndex = (fcIndex - 1 + FLASHCARDS.length) % FLASHCARDS.length;
+      renderFlashcard();
+    }
+
+    function markFlashcard(status) {
+      const card = FLASHCARDS[fcIndex];
+      if (!card) return;
+      appState.flashcardStatus[card.id] = status;
+      updateKpis();
+      persistState();
+      nextFlashcard();
+    }
+
+    /* Quiz Lab */
+    function computeQuizScore() {
+      let score = 0;
+      QUIZ_QUESTIONS.forEach(function(item, idx) {
+        if (appState.quizAnswers[idx] === item.correct) score += 1;
+      });
+      return score;
+    }
+
+    function renderQuiz() {
+      const item = QUIZ_QUESTIONS[quizIndex];
+      const prog = document.getElementById('quiz-progress');
+      const scorePill = document.getElementById('quiz-score-pill');
+      const body = document.getElementById('quiz-body');
+      const prevBtn = document.getElementById('quiz-prev-btn');
+      const nextBtn = document.getElementById('quiz-next-btn');
+
+      if (!item || !body) return;
+
+      const currentScore = computeQuizScore();
+      if (prog) prog.textContent = 'السؤال ' + (quizIndex + 1) + ' من ' + QUIZ_QUESTIONS.length;
+      if (scorePill) scorePill.textContent = 'الدرجة: ' + currentScore + ' / ' + QUIZ_QUESTIONS.length;
+      if (prevBtn) prevBtn.disabled = (quizIndex === 0);
+      if (nextBtn) nextBtn.textContent = (quizIndex === QUIZ_QUESTIONS.length - 1) ? 'عرض النتيجة النهائية' : 'السؤال التالي';
+
+      const chosen = appState.quizAnswers[quizIndex];
+      const answered = (typeof chosen === 'number');
+
+      let html = `<div style="font-weight: 700; font-size: 1.02rem; line-height: 1.5;">${item.q}</div><div class="quiz-options">`;
+      item.opts.forEach(function(opt, idx) {
+        let cls = 'quiz-opt';
+        let badge = '';
+        if (answered) {
+          if (idx === item.correct) {
+            cls += ' is-correct';
+            badge = '<span>✓</span>';
+          } else if (idx === chosen) {
+            cls += ' is-wrong';
+            badge = '<span>✕</span>';
+          }
+        }
+        html += `<button type="button" class="${cls}" ${answered ? 'disabled' : ''} onclick="answerQuiz(${idx})"><span>${opt}</span>${badge}</button>`;
+      });
+      html += `</div>`;
+
+      if (answered) {
+        const ok = (chosen === item.correct);
+        html += `<div class="sim-result ${ok ? 'verdict-ok' : 'verdict-alert'}" style="margin-top: var(--space-md);">
+          <strong>${ok ? 'إجابة صحيحة!' : 'إجابة غير دقيقة.'}</strong> ${item.exp}
+        </div>`;
+      }
+      body.innerHTML = html;
+    }
+
+    function answerQuiz(optIdx) {
+      if (typeof appState.quizAnswers[quizIndex] === 'number') return;
+      appState.quizAnswers[quizIndex] = optIdx;
+      const currentScore = computeQuizScore();
+      if (appState.quizBestScore === null || currentScore > appState.quizBestScore) {
+        appState.quizBestScore = currentScore;
+      }
+      updateKpis();
+      renderQuiz();
+      persistState();
+    }
+
+    function nextQuizQuestion() {
+      if (quizIndex < QUIZ_QUESTIONS.length - 1) {
+        quizIndex += 1;
+        renderQuiz();
+      } else {
+        const body = document.getElementById('quiz-body');
+        const score = computeQuizScore();
+        const answeredCount = Object.keys(appState.quizAnswers).length;
+        if (body) {
+          const pct = Math.round((score / QUIZ_QUESTIONS.length) * 100);
+          body.innerHTML = `
+            <div class="sim-result ${pct >= 70 ? 'verdict-ok' : 'verdict-warn'}">
+              <strong style="font-size: 1.1rem;">ملخص أدائك في الاختبار الشامل: ${score} من ${QUIZ_QUESTIONS.length} (${pct}%)</strong>
+              <p style="margin: var(--space-xs) 0 0 0;">أجبت عن ${answeredCount} من أصل ${QUIZ_QUESTIONS.length} سؤالاً. يمكنك العودة بالزر السابق لمراجعة التفسيرات أو إعادة الاختبار من جديد.</p>
+            </div>`;
+        }
+      }
+    }
+
+    function prevQuizQuestion() {
+      if (quizIndex > 0) {
+        quizIndex -= 1;
+        renderQuiz();
+      }
+    }
+
+    function restartQuiz() {
+      appState.quizAnswers = {};
+      quizIndex = 0;
+      renderQuiz();
+      persistState();
+    }
+
+    /* Keyboard support for Flashcard stage */
+    function initKeyboard() {
+      const stage = document.getElementById('flashcard-stage');
+      if (stage) {
+        stage.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            flipFlashcard();
+          }
+        });
+      }
+    }
+
+    async function initApp() {
+      switchEvalTab('time', document.querySelector('[data-evaltab="time"]'));
+      setSbMode('levels', document.querySelector('[data-sb="levels"]'));
+      initKeyboard();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (Array.isArray(saved.reviewedModules)) appState.reviewedModules = saved.reviewedModules;
+            if (typeof saved.activeRecallMode === 'boolean') appState.activeRecallMode = saved.activeRecallMode;
+            if (saved.flashcardStatus && typeof saved.flashcardStatus === 'object') appState.flashcardStatus = saved.flashcardStatus;
+            if (typeof saved.quizBestScore === 'number') appState.quizBestScore = saved.quizBestScore;
+            if (saved.quizAnswers && typeof saved.quizAnswers === 'object') appState.quizAnswers = saved.quizAnswers;
+            updateSyncStatus('تمت استعادة تقدمك السابق');
+          }
+        } catch (err) {
+          updateSyncStatus('جاهز للمراجعة');
+        }
+      }
+
+      syncModuleReviewButtons();
+      applyRecallModeUI();
+      updateKpis();
+      renderFlashcard();
+      renderQuiz();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
